@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шкала созависимости</title>
+<meta name="claude:search" content="Онлайн-опросник из 20 утверждений о созависимых моделях поведения в отношениях (шкала созависимости Уайнхолд). Человек отвечает по одному вопросу на экран, видит сумму баллов на шкале с четырьмя уровнями и отправляет ответы психологу в Telegram. Молочный фон, фирменный голубой, тонкий шрифт с засечками в заголовках.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+#mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d);--on:#FCFAF7;
+  box-sizing:border-box;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+#mot *{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FCFAF7}
+#mot .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
+#mot .top{border-bottom:1px solid var(--ink);text-align:center;padding:14px 0;font-weight:400;font-size:15px;margin:0 -16px 22px}
+#mot h1,#mot h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+#mot h1{font-size:clamp(40px,9vw,64px);line-height:.95;margin:6px 0 18px}
+#mot h2{font-size:clamp(32px,7vw,44px);line-height:1;margin:0 0 14px;color:var(--blue)}
+#mot p{margin:0 0 12px}
+#mot b,#mot strong{font-weight:500}
+#mot .muted{color:var(--soft);font-size:15px}
+#mot .card{background:var(--card);border:1px solid var(--blue);border-radius:40px;padding:30px 24px;margin:16px 0}
+#mot .hero{background:var(--blue);color:var(--on);border-radius:48px;padding:34px 26px 30px}
+#mot .hero h1{color:var(--on)}
+#mot .hero .tag{background:transparent;color:var(--on);padding:0;font-size:16px}
+#mot .tag{display:inline-block;font-weight:400;font-size:15px;color:var(--blue)}
+#mot .facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#mot .facts span{border:1px solid var(--on);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:400}
+#mot button,#mot .btn{font:inherit;font-weight:400;border:0;border-radius:99px;padding:14px 26px;min-height:50px;cursor:pointer;background:var(--blue);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#mot .btn.alt,#mot button.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+#mot .btn.tg{background:var(--blue)}
+#mot button:focus-visible,#mot .btn:focus-visible,#mot input:focus-visible,#mot textarea:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+#mot .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#mot label.f,#mot p.f{display:block;font-weight:400;color:var(--dark);margin:16px 0 6px}
+#mot input[type=text],#mot textarea{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--blue);background:transparent;color:var(--dark);border-radius:0;padding:10px 2px}
+#mot textarea{min-height:90px;resize:vertical;border:1px solid var(--blue);border-radius:20px;padding:12px 14px}
+#mot .opts{display:grid;margin-top:8px}
+#mot .opt{width:100%;justify-content:flex-start;text-align:left;background:transparent;color:var(--dark);border:0;border-bottom:1px solid var(--blue);border-radius:0;padding:14px 8px;font-size:18px;font-weight:300}
+#mot .opt b{color:var(--blue);font-weight:300;min-width:2.2em;flex:none}
+#mot .opt:hover{background:var(--bluebg)}
+#mot .opt[aria-pressed=true]{background:var(--blue);color:var(--on);border-radius:14px}
+#mot .opt[aria-pressed=true] b{color:var(--on)}
+#mot .bar{height:2px;background:var(--bluebg);margin:6px 0 16px}
+#mot .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#mot .q{font-size:clamp(20px,4.4vw,24px);font-weight:400;color:var(--dark);line-height:1.3;margin:8px 0 6px}
+#mot .lead{color:var(--blue);font-size:15px;font-weight:400;margin-bottom:6px}
+#mot .verdict{border-radius:48px;padding:32px 26px;margin:16px 0;background:var(--blue);color:var(--on)}
+#mot .verdict h2{color:var(--on)}
+#mot .verdict .tag{color:var(--on)}
+#mot .verdict.v0{background:var(--bluebg);color:var(--dark)}
+#mot .verdict.v0 h2,#mot .verdict.v0 .tag{color:var(--blue)}
+#mot .scale{display:grid;gap:0;margin-top:8px}
+#mot .sc{border-bottom:1px solid var(--blue);padding:12px 0}
+#mot .sc .top{display:flex;justify-content:space-between;gap:10px;font-size:17px;border:0;padding:0;margin:0;text-align:left}
+#mot .sc .top b{font-weight:400;color:var(--dark)}
+#mot .sc .top span{color:var(--blue);font-weight:400;white-space:nowrap}
+#mot .sc .track{height:6px;background:var(--bluebg);border-radius:99px;overflow:hidden;margin-top:8px}
+#mot .sc .track i{display:block;height:100%;border-radius:99px;background:light-dark(#A9C8DE,#5d86a6)}
+#mot .sc.mid .track i{background:var(--blue)}
+#mot .sc.hi .track i{background:var(--deep)}
+#mot .sc small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+#mot .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#mot .big div{background:var(--bluebg);border-radius:28px;padding:16px 18px}
+#mot .big strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:46px;line-height:1;color:var(--blue);margin-top:4px}
+#mot .note{font-size:14px;color:var(--soft);border-top:1px solid var(--blue);padding-top:14px;margin-top:18px}
+#mot table{width:100%;border-collapse:collapse;font-size:15px}
+#mot th{color:var(--blue);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--blue)}
+#mot td{border-bottom:1px solid var(--bluebg);padding:9px 10px;vertical-align:top}
+#mot td.n{text-align:center;font-weight:400;width:44px;color:var(--blue);font-size:18px}
+#mot tr.hi td.n{color:var(--on);background:var(--deep);border-radius:10px}
+#mot .hidden{display:none}
+#mot .ok{color:var(--blue);font-weight:400}
+@media (prefers-reduced-motion:reduce){#mot .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="mot"><div class="wrap">
+<div class="top">психолог-консультант · Анастасия Попова</div>
+
+<section id="s-start">
+  <div class="hero">
+    <span class="tag">тест</span>
+    <h1>шкала созависимости</h1>
+    <p>Шкала созависимости Уайнхолд. Помогает увидеть, насколько в отношениях с людьми вы сосредоточены на других — их чувствах, оценках и потребностях — в ущерб себе.</p>
+    <div class="facts"><span>20 вопросов</span><span>3–5 минут</span><span>ответы видит только психолог</span></div>
+  </div>
+  <div class="card">
+    <p>Вопросы о состояниях и чувствах, которые вы можете переживать в отношениях с другими людьми. Отвечайте так, как обычно бывает, — правильных и неправильных ответов нет.</p>
+    <label class="f" for="nm">Как к вам обращаться</label>
+    <input type="text" id="nm" autocomplete="given-name" placeholder="Имя">
+    <p class="f">Формулировки вопросов</p>
+    <div class="opts" id="gender">
+      <button class="opt" data-g="f" aria-pressed="true"><b>01/</b>в женском роде</button>
+      <button class="opt" data-g="m" aria-pressed="false"><b>02/</b>в мужском роде</button>
+    </div>
+    <div class="row"><button id="go">Начать</button></div>
+    <p class="muted" style="margin-top:12px">Это опросник, а не диагноз. Результат стоит обсудить с психологом.</p>
+  </div>
+</section>
+
+<section id="s-q" class="hidden">
+  <div class="card">
+    <div class="muted" id="q-count"></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="lead">Как часто это про вас?</div>
+    <div class="q" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="row"><button class="alt" id="q-back">Назад</button></div>
+  </div>
+</section>
+
+<section id="s-res" class="hidden"></section>
+
+<section id="s-psy" class="hidden">
+  <div class="card">
+    <h2>режим психолога</h2>
+    <p>Вставьте сообщение клиента целиком (или строку «Код: CSIS1-…») — ниже появятся все ответы по пунктам, итог и карточка-картинка.</p>
+    <textarea id="psy-in" placeholder="Код: CSIS1-…"></textarea>
+    <div class="row"><button id="psy-go">Показать</button></div>
+    <p class="muted" id="psy-err"></p>
+  </div>
+  <div id="psy-out"></div>
+</section>
+
+</div></div>
+<script>
+{
+const TG='chum_moood';
+const ANS=['Никогда','Иногда','Часто','Почти всегда'];
+// [женская форма, мужская форма, коротко]
+const Q=[
+ ['Я склонна брать на себя ответственность за чувства и/или поведение других людей.','Я склонен брать на себя ответственность за чувства и/или поведение других людей.','отвечаю за чувства других'],
+ ['Я затрудняюсь определить свои чувства, такие как счастье, злость, смущение, уныние или возбуждение.','Я затрудняюсь определить свои чувства, такие как счастье, злость, смущение, уныние или возбуждение.','трудно понять свои чувства'],
+ ['Мне тяжело выражать свои чувства.','Мне тяжело выражать свои чувства.','трудно выражать чувства'],
+ ['Я испытываю страх или беспокойство при мысли о том, как другие отреагируют на мои чувства или поведение.','Я испытываю страх или беспокойство при мысли о том, как другие отреагируют на мои чувства или поведение.','страх реакции других'],
+ ['Я свожу к минимуму проблемы и отрицаю или изменяю правду о чувствах или поведении людей, с которыми общаюсь.','Я свожу к минимуму проблемы и отрицаю или изменяю правду о чувствах или поведении людей, с которыми общаюсь.','преуменьшаю проблемы'],
+ ['Мне трудно устанавливать или поддерживать тесные взаимоотношения.','Мне трудно устанавливать или поддерживать тесные взаимоотношения.','трудно с близостью'],
+ ['Я боюсь быть отвергнутой.','Я боюсь быть отвергнутым.','страх отвержения'],
+ ['Я стараюсь добиваться во всём совершенства и сужу себя строго.','Я стараюсь добиваться во всём совершенства и сужу себя строго.','перфекционизм'],
+ ['Мне трудно принимать решения.','Мне трудно принимать решения.','трудно решать'],
+ ['Я склонна полагаться на мнения других, а не действовать по своему усмотрению.','Я склонен полагаться на мнения других, а не действовать по своему усмотрению.','опора на мнение других'],
+ ['Я склонна ставить желания и потребности других людей на первый план.','Я склонен ставить желания и потребности других людей на первый план.','другие на первом месте'],
+ ['Я склонна ценить мнение других людей выше своего собственного.','Я склонен ценить мнение других людей выше своего собственного.','чужое мнение важнее'],
+ ['Моё ощущение собственного достоинства идёт извне, в зависимости от мнения или действий других людей, которые, как мне кажется, больше в этом разбираются.','Моё ощущение собственного достоинства идёт извне, в зависимости от мнения или действий других людей, которые, как мне кажется, больше в этом разбираются.','самооценка извне'],
+ ['Мне тяжело быть уязвимой и просить о помощи.','Мне тяжело быть уязвимым и просить о помощи.','трудно просить о помощи'],
+ ['Я всегда подвергаюсь контролю или стремлюсь контролировать — и наоборот, всегда слежу за тем, чтобы никогда не оказаться ответственной.','Я всегда подвергаюсь контролю или стремлюсь контролировать — и наоборот, всегда слежу за тем, чтобы никогда не оказаться ответственным.','контроль'],
+ ['Я слишком лояльна к другим, даже когда эта лояльность не оправдывается.','Я слишком лоялен к другим, даже когда эта лояльность не оправдывается.','чрезмерная лояльность'],
+ ['У меня привычка рассматривать ситуации по принципу «всё или ничего».','У меня привычка рассматривать ситуации по принципу «всё или ничего».','«всё или ничего»'],
+ ['Я очень терпима к непоследовательности и противоречивым требованиям.','Я очень терпим к непоследовательности и противоречивым требованиям.','терплю противоречия'],
+ ['В моей жизни происходят эмоциональные кризисы и хаос.','В моей жизни происходят эмоциональные кризисы и хаос.','кризисы и хаос'],
+ ['Я стараюсь искать отношения там, где чувствую себя «нужной», и пытаюсь затем сохранять их.','Я стараюсь искать отношения там, где чувствую себя «нужным», и пытаюсь затем сохранять их.','ищу, где я «нужна»']
+];
+const LV=[
+ [20,29,'Минимальная созависимость','Созависимых моделей поведения почти нет. Иногда низкий балл бывает и при обратной стратегии — контрзависимости: стремлении всё делать самому, держать дистанцию и не просить о помощи. Это стоит проверить в разговоре.'],
+ [30,39,'Отдельные созависимые черты','Есть отдельные созависимые и/или контрзависимые модели поведения. Обычно они проявляются не везде, а в определённых отношениях или ситуациях.'],
+ [40,59,'Высокая степень созависимости','Созависимые модели поведения выражены: много внимания уходит на чувства, оценки и потребности других, а свои желания и границы отходят на второй план. С этим можно работать в терапии.'],
+ [60,80,'Очень высокая степень созависимости','Созависимые модели поведения выражены очень сильно и, скорее всего, заметно влияют на отношения и самочувствие. Хорошая новость: эти модели выучены — а значит, им можно найти замену. Это важная тема для работы с психологом.']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const today=()=>{const d=new Date();return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()+' года'};
+let st={name:'',g:'f',a:Array(20).fill(0),i:0};
+const qt=(i,g)=>Q[i][g==='m'?1:0];
+const sh=(i,g)=>g==='m'?Q[i][2].replace('«нужна»','«нужен»'):Q[i][2];
+
+function show(id){for(const s of document.querySelectorAll('#mot section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0)}
+function score(a){const sum=a.reduce((x,y)=>x+y,0);const l=LV.findIndex(z=>sum>=z[0]&&sum<=z[1]);return {sum,l}}
+const code=s=>'CSIS1-'+s.g+'-'+s.a.join('');
+const strip=x=>{const n=Math.round((x-20)/60*10);return '▰'.repeat(n)+'▱'.repeat(10-n)};
+
+function zones(sum){
+  const seg=LV.map((z,i)=>`<div style="flex:${z[1]-z[0]+1};background:${['#C9DCEA','#A9C8DE','#478AB7','#2F6690'][i]};height:12px${i==0?';border-radius:99px 0 0 99px':''}${i==3?';border-radius:0 99px 99px 0':''}"></div>`).join('');
+  const pos=(sum-20)/60*100;
+  return `<div style="position:relative;margin:26px 0 8px"><div style="display:flex;gap:2px">${seg}</div><div style="position:absolute;left:calc(${pos}% - 9px);top:-7px;width:18px;height:26px;border-radius:9px;background:var(--bg);border:3px solid var(--dark)"></div></div>
+  <div style="position:relative;height:22px" class="muted">${[20,30,40,60,80].map(n=>`<span style="position:absolute;left:${(n-20)/60*100}%;transform:translateX(${n==20?'0':n==80?'-100%':'-50%'})">${n}</span>`).join('')}</div>`;
+}
+
+function resultHTML(s,r,forPsy){
+  const top=s.a.map((v,i)=>[v,i]).filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0]);
+  let h=`<div class="verdict ${r.l>=2?'v3':'v0'}"><span class="tag">${esc(s.name?s.name+', ваш результат':'Результат')}</span><h2 style="margin-top:10px">${LV[r.l][2]}</h2><p>${LV[r.l][3]}</p></div>
+  <div class="card"><h2>ваш балл</h2>
+  <div class="big" style="grid-template-columns:1fr"><div><span class="muted">сумма по 20 вопросам</span><strong>${r.sum}</strong><span class="muted">из 80 (минимум 20)</span></div></div>
+  ${zones(r.sum)}
+  <div class="scale" style="margin-top:14px">${LV.map((z,i)=>`<div class="sc"><div class="top"><b style="${i===r.l?'color:var(--blue)':''}">${i===r.l?'→ ':''}${z[2]}</b><span>${z[0]}–${z[1]}</span></div></div>`).join('')}</div>
+  ${top.length?`<h2 style="margin-top:26px">на что обратить внимание</h2><p class="muted">Утверждения, которые про вас «часто» или «почти всегда»:</p><div class="scale">${top.map(x=>`<div class="sc ${x[0]===4?'hi':'mid'}"><div class="top"><b>${esc(qt(x[1],s.g))}</b><span>${ANS[x[0]-1].toLowerCase()}</span></div></div>`).join('')}</div>`:''}
+  <p class="note">Результат опросника не заменяет консультацию специалиста и не является диагнозом. Шкала созависимости: B. Weinhold, J. Weinhold «How Co-Dependent Are You?» (1989), русский перевод — А. Чеславская; интерпретация — по авторам (Weinhold & Weinhold, 2008).</p></div>`;
+  if(forPsy){
+    h+=`<div class="card"><h2>ответы по пунктам</h2><div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Утверждение</th><th>Балл</th></tr></thead><tbody>${Q.map((q,i)=>`<tr class="${s.a[i]>=4?'hi':''}"><td>${i+1}</td><td>${esc(qt(i,s.g))}<br><span class="muted">${ANS[s.a[i]-1]}</span></td><td class="n">${s.a[i]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row"><button id="copy-res" class="alt">Скопировать результат для клиента</button></div><p class="muted" id="copy-ok"></p></div>
+    <div class="card"><h2>карточка-картинка</h2><p class="muted">Сохраните или скопируйте: на компьютере — правой кнопкой по картинке, на телефоне — долгим нажатием.</p><img id="card-img" alt="Карточка результата" style="width:100%;border-radius:24px;border:1px solid var(--bluebg)"></div>`;
+  }
+  return h;
+}
+
+function message(s,r){
+  const L=['🧾 Шкала созависимости (Уайнхолд)'+(s.name?' — '+s.name:''),'📅 '+today(),'',
+    '🔷 '+LV[r.l][2],'Сумма: '+r.sum+' из 80  '+strip(r.sum),'',
+    'Ответы (1 — никогда, 2 — иногда, 3 — часто, 4 — почти всегда):'];
+  s.a.forEach((v,i)=>L.push((v>=3?'• ':'   ')+(i+1)+'. '+sh(i,s.g)+' — '+v));
+  L.push('','Код: '+code(s));
+  return L.join('\n');
+}
+
+function cardPNG(s,r){
+  const W=1080,P=72,BL='#478AB7',DP='#2F6690',INK='#505050',LB='#E6EFF6',BG='#FCFAF7';
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  const SER='"Cormorant Garamond",Georgia,serif',SAN='Roboto,Arial,sans-serif';
+  const wrap=(t,w,font)=>{x.font=font;const out=[];let line='';for(const wd of t.split(' ')){const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr}out.push(line);return out};
+  const vl=wrap(LV[r.l][2],W-2*P-60,'500 62px '+SER);
+  const H=120+230+vl.length*66+40+260+120+20*58+70;
+  cv.width=W;cv.height=H;
+  const rr=(X,Y,w,h,rad,f)=>{x.beginPath();x.roundRect(X,Y,w,h,rad);x.fillStyle=f;x.fill()};
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
+  x.fillStyle=INK;x.font='400 26px '+SAN;x.textAlign='center';x.fillText('психолог-консультант · Анастасия Попова',W/2,56);x.fillRect(0,82,W,2);x.textAlign='left';
+  let y=120;const hh=230+vl.length*66;rr(P/2,y,W-P,hh,60,r.l>=2?BL:LB);const on=r.l>=2?'#FCFAF7':BL;
+  x.fillStyle=on;x.font='400 28px '+SAN;x.fillText('шкала созависимости · '+today(),P+30,y+70);
+  x.font='500 46px '+SER;x.fillText(s.name||'клиент',P+30,y+130);
+  x.font='500 62px '+SER;vl.forEach((l,i)=>x.fillText(l,P+30,y+210+i*66));
+  y+=hh+40;
+  rr(P,y,W-2*P,200,40,LB);x.fillStyle=INK;x.font='400 26px '+SAN;x.fillText('сумма по 20 вопросам',P+30,y+52);
+  x.fillStyle=BL;x.font='500 96px '+SER;x.fillText(String(r.sum),P+30,y+150);const nw=x.measureText(String(r.sum)).width;x.font='400 28px '+SAN;x.fillText('из 80',P+30+nw+16,y+148);
+  const zx=P+330,zw=W-P-30-zx,cols=['#C9DCEA','#A9C8DE',BL,DP];let cx=zx;
+  LV.forEach((z,i)=>{const w=zw*(z[1]-z[0]+1)/61;rr(cx,y+110,w-3,14,4,cols[i]);cx+=w});
+  const px=zx+zw*(r.sum-20)/60;rr(px-9,y+100,18,34,9,'#333');rr(px-5,y+104,10,26,5,BG);
+  x.fillStyle='#7a7a7a';x.font='300 22px '+SAN;[[20,zx],[40,zx+zw*20/60],[60,zx+zw*40/60],[80,zx+zw-24]].forEach(t=>x.fillText(t[0],t[1],y+165));
+  y+=260;
+  x.fillStyle=BL;x.font='500 44px '+SER;x.fillText('ответы',P,y);y+=30;
+  s.a.forEach((v,i)=>{y+=58;x.fillStyle=v>=3?'#333':'#7a7a7a';x.font=(v>=3?'400':'300')+' 28px '+SAN;x.fillText((i+1)+'. '+sh(i,s.g),P,y);
+    for(let k=0;k<4;k++)rr(W-P-4*34+k*34,y-20,26,26,13,k<v?(v>=4?DP:v>=3?BL:'#A9C8DE'):LB);
+    x.fillStyle=LB;x.fillRect(P,y+18,W-2*P,1.5)});
+  y+=80;x.fillStyle='#7a7a7a';x.font='300 22px '+SAN;x.fillText('1 — никогда · 2 — иногда · 3 — часто · 4 — почти всегда. Результат опросника, не диагноз.',P,y);
+  return cv.toDataURL('image/png');
+}
+
+function finish(){
+  const r=score(st.a),msg=message(st,r),t=encodeURIComponent(msg);
+  $('s-res').innerHTML=resultHTML(st,r,false)+`<div class="card"><h2>отправьте ответы психологу</h2><p>Нажмите кнопку — откроется чат с готовым сообщением, останется нажать «Отправить».</p>
+   <div class="row"><a class="btn tg" href="https://t.me/${TG}?text=${t}" target="_blank" rel="noopener">Отправить в Telegram</a></div>
+   <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok">Если чат не открылся — скопируйте ответы и пришлите психологу в Telegram: @${TG}.</p></div>`;
+  show('s-res');
+  $('copy-msg').onclick=()=>copy(msg,'copy-msg-ok','Ответы скопированы — вставьте их в чат с психологом.');
+}
+function copy(text,outId,okText){const done=()=>{$(outId).textContent=okText};try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+
+function renderQ(){
+  const i=st.i;
+  $('q-count').textContent='Вопрос '+(i+1)+' из 20';
+  $('q-bar').style.width=(i/20*100)+'%';
+  $('q-text').textContent=qt(i,st.g);
+  $('q-opts').innerHTML=ANS.map((a,k)=>`<button class="opt" data-k="${k+1}" aria-pressed="${st.a[i]===k+1}"><b>${k+1}/</b>${a}</button>`).join('');
+}
+$('gender').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;st.g=b.dataset.g;for(const x of $('gender').children)x.setAttribute('aria-pressed',x===b)};
+$('go').onclick=()=>{st.name=$('nm').value.trim().slice(0,60);st.i=0;renderQ();show('s-q')};
+$('q-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;st.a[st.i]=+b.dataset.k;for(const x of $('q-opts').children)x.setAttribute('aria-pressed',x===b);
+  setTimeout(()=>{if(st.i<19){st.i++;renderQ()}else finish()},220)};
+$('q-back').onclick=()=>{if(st.i>0){st.i--;renderQ()}else show('s-start')};
+
+function psy(){
+  const v=$('psy-in').value,m=v.match(/CSIS1-([fm])-([1-4]{20})/);
+  if(!m){$('psy-err').textContent='Не нашла строку «Код: CSIS1-…» — проверьте, что сообщение вставлено целиком.';$('psy-out').innerHTML='';return}
+  $('psy-err').textContent='';
+  const nm=((v.match(/\(Уайнхолд\) — (.*)/)||[])[1]||'').trim();
+  const s={name:nm,g:m[1],a:[...m[2]].map(Number)},r=score(s.a);
+  $('psy-out').innerHTML=resultHTML(s,r,true);
+  const txt=[(s.name?s.name+', ':'')+'результат шкалы созависимости','Сумма: '+r.sum+' из 80 — '+LV[r.l][2].toLowerCase()+'.',LV[r.l][3],'','Это результат опросника, а не диагноз. Обсудим его на встрече.'].join('\n');
+  $('copy-res').onclick=()=>copy(txt,'copy-ok','Текст для клиента скопирован.');
+  const draw=()=>{$('card-img').src=cardPNG(s,r)};draw();try{document.fonts.ready.then(draw)}catch(e){}
+}
+$('psy-go').onclick=psy;
+function route(){if(location.hash==='#psiholog')show('s-psy');else if(!$('s-psy').classList.contains('hidden'))show('s-start')}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
