@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шкала СДВГ у взрослых</title>
+<meta name="claude:search" content="Онлайн-опросник из 18 вопросов для самооценки симптомов СДВГ у взрослых (ASRS v1.1). Человек отвечает по одному вопросу на экран, видит итог скрининга и число признаков по вниманию и гиперактивности, отправляет ответы психологу в Telegram. Молочный фон, фирменный голубой, тонкий шрифт с засечками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+#mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d);--on:#FCFAF7;
+  box-sizing:border-box;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+#mot *{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FCFAF7}
+#mot .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
+#mot .top{border-bottom:1px solid var(--ink);text-align:center;padding:14px 0;font-weight:400;font-size:15px;margin:0 -16px 22px}
+#mot h1,#mot h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+#mot h1{font-size:clamp(40px,9vw,64px);line-height:.95;margin:6px 0 18px}
+#mot h2{font-size:clamp(32px,7vw,44px);line-height:1;margin:0 0 14px;color:var(--blue)}
+#mot p{margin:0 0 12px}
+#mot b,#mot strong{font-weight:500}
+#mot .muted{color:var(--soft);font-size:15px}
+#mot .card{background:var(--card);border:1px solid var(--blue);border-radius:40px;padding:30px 24px;margin:16px 0}
+#mot .hero{background:var(--blue);color:var(--on);border-radius:48px;padding:34px 26px 30px}
+#mot .hero h1{color:var(--on)}
+#mot .hero .tag{background:transparent;color:var(--on);padding:0;font-size:16px}
+#mot .tag{display:inline-block;font-weight:400;font-size:15px;color:var(--blue)}
+#mot .facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#mot .facts span{border:1px solid var(--on);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:400}
+#mot button,#mot .btn{font:inherit;font-weight:400;border:0;border-radius:99px;padding:14px 26px;min-height:50px;cursor:pointer;background:var(--blue);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#mot .btn.alt,#mot button.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+#mot .btn.tg{background:var(--blue)}
+#mot button:focus-visible,#mot .btn:focus-visible,#mot input:focus-visible,#mot textarea:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+#mot .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#mot label.f,#mot p.f{display:block;font-weight:400;color:var(--dark);margin:16px 0 6px}
+#mot input[type=text],#mot textarea{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--blue);background:transparent;color:var(--dark);border-radius:0;padding:10px 2px}
+#mot textarea{min-height:90px;resize:vertical;border:1px solid var(--blue);border-radius:20px;padding:12px 14px}
+#mot .opts{display:grid;margin-top:8px}
+#mot .opt{width:100%;justify-content:flex-start;text-align:left;background:transparent;color:var(--dark);border:0;border-bottom:1px solid var(--blue);border-radius:0;padding:14px 8px;font-size:18px;font-weight:300}
+#mot .opt b{color:var(--blue);font-weight:300;min-width:2.2em;flex:none}
+#mot .opt:hover{background:var(--bluebg)}
+#mot .opt[aria-pressed=true]{background:var(--blue);color:var(--on);border-radius:14px}
+#mot .opt[aria-pressed=true] b{color:var(--on)}
+#mot .bar{height:2px;background:var(--bluebg);margin:6px 0 16px}
+#mot .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#mot .q{font-size:clamp(20px,4.4vw,24px);font-weight:400;color:var(--dark);line-height:1.3;margin:8px 0 6px}
+#mot .lead{color:var(--blue);font-size:15px;font-weight:400;margin-bottom:6px}
+#mot .verdict{border-radius:48px;padding:32px 26px;margin:16px 0;background:var(--blue);color:var(--on)}
+#mot .verdict h2{color:var(--on)}
+#mot .verdict .tag{color:var(--on)}
+#mot .verdict.v0{background:var(--bluebg);color:var(--dark)}
+#mot .verdict.v0 h2,#mot .verdict.v0 .tag{color:var(--blue)}
+#mot .scale{display:grid;gap:0;margin-top:8px}
+#mot .sc{border-bottom:1px solid var(--blue);padding:12px 0}
+#mot .sc .top{display:flex;justify-content:space-between;gap:10px;font-size:17px;border:0;padding:0;margin:0;text-align:left}
+#mot .sc .top b{font-weight:400;color:var(--dark)}
+#mot .sc .top span{color:var(--blue);font-weight:400;white-space:nowrap}
+#mot .sc .track{height:6px;background:var(--bluebg);border-radius:99px;overflow:hidden;margin-top:8px}
+#mot .sc .track i{display:block;height:100%;border-radius:99px;background:light-dark(#A9C8DE,#5d86a6)}
+#mot .sc.mid .track i{background:var(--blue)}
+#mot .sc.hi .track i{background:var(--deep)}
+#mot .sc small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+#mot .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#mot .big div{background:var(--bluebg);border-radius:28px;padding:16px 18px}
+#mot .big strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:46px;line-height:1;color:var(--blue);margin-top:4px}
+#mot .note{font-size:14px;color:var(--soft);border-top:1px solid var(--blue);padding-top:14px;margin-top:18px}
+#mot table{width:100%;border-collapse:collapse;font-size:15px}
+#mot th{color:var(--blue);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--blue)}
+#mot td{border-bottom:1px solid var(--bluebg);padding:9px 10px;vertical-align:top}
+#mot td.n{text-align:center;font-weight:400;width:44px;color:var(--blue);font-size:18px}
+#mot tr.hi td.n{color:var(--on);background:var(--deep);border-radius:10px}
+#mot .hidden{display:none}
+#mot .ok{color:var(--blue);font-weight:400}
+@media (prefers-reduced-motion:reduce){#mot .bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="mot"><div class="wrap">
+<div class="top">психолог-консультант · Анастасия Попова</div>
+
+<section id="s-start">
+  <div class="hero">
+    <span class="tag">тест</span>
+    <h1>шкала СДВГ у взрослых</h1>
+    <p>Шкала самооценки СДВГ у взрослых (ASRS v1.1), разработана по заказу Всемирной организации здравоохранения. Помогает заметить трудности с вниманием, организованностью, беспокойством и импульсивностью.</p>
+    <div class="facts"><span>18 вопросов</span><span>3–5 минут</span><span>ответы видит только психолог</span></div>
+  </div>
+  <div class="card">
+    <p>Отвечайте, как вы себя чувствовали и вели последние 6 месяцев. Выбирайте вариант, который лучше всего описывает, как часто это бывает, — правильных и неправильных ответов нет.</p>
+    <label class="f" for="nm">Как к вам обращаться</label>
+    <input type="text" id="nm" autocomplete="given-name" placeholder="Имя">
+    <div class="row"><button id="go">Начать</button></div>
+    <p class="muted" style="margin-top:12px">Это скрининговый опросник, а не диагноз. Результат стоит обсудить с психологом.</p>
+  </div>
+</section>
+
+<section id="s-q" class="hidden">
+  <div class="card">
+    <div class="muted" id="q-count"></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="lead">За последние 6 месяцев</div>
+    <div class="q" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="row"><button class="alt" id="q-back">Назад</button></div>
+  </div>
+</section>
+
+<section id="s-res" class="hidden"></section>
+
+<section id="s-psy" class="hidden">
+  <div class="card">
+    <h2>режим психолога</h2>
+    <p>Вставьте сообщение клиента целиком (или строку «Код: ASRS1-…») — ниже появятся все ответы по пунктам, итог и карточка-картинка.</p>
+    <textarea id="psy-in" placeholder="Код: ASRS1-…"></textarea>
+    <div class="row"><button id="psy-go">Показать</button></div>
+    <p class="muted" id="psy-err"></p>
+  </div>
+  <div id="psy-out"></div>
+</section>
+
+</div></div>
+<script>
+{
+const TG='chum_moood';
+const ANS=['Никогда','Редко','Иногда','Часто','Очень часто'];
+// [текст, коротко, порог (2 — с «иногда», 3 — с «часто»), сфера: i — внимание, h — гиперактивность/импульсивность]
+const Q=[
+ ['Как часто у вас возникают проблемы с доделыванием окончательных деталей проекта после того, как самая интересная часть уже сделана?','трудно доделывать детали',2,'i'],
+ ['Если вам нужно выполнить задачу, требующую организации, как часто у вас возникают сложности с приведением дел и задач в порядок?','трудно организовать дела',2,'i'],
+ ['Как часто вы забываете о встречах или обещаниях?','забываю встречи и обещания',2,'i'],
+ ['Когда у вас есть задача, требующая серьёзных умственных усилий, как часто вы избегаете её или откладываете начало работы?','откладываю сложные задачи',3,'i'],
+ ['Как часто вы ёрзаете или двигаете руками или ногами, если вам приходится сидеть долгое время?','ёрзаю, когда долго сижу',3,'h'],
+ ['Как часто вы чувствуете чрезмерную активность, беспокойство и вынуждены делать что-то (как будто бы в вас находится заведённый мотор)?','«заведённый мотор»',3,'h'],
+ ['Как часто вы делаете ошибки по невнимательности, когда вам приходится работать над скучным или сложным проектом?','ошибки по невнимательности',3,'i'],
+ ['Как часто вам трудно удерживать внимание, когда вы выполняете скучную или монотонную работу?','трудно удерживать внимание',3,'i'],
+ ['Как часто вам трудно сосредоточиться на том, что вам говорят люди, даже когда они говорят непосредственно с вами?','трудно слушать собеседника',2,'i'],
+ ['Как часто вы теряете вещи или не можете их найти дома или на работе?','теряю вещи',3,'i'],
+ ['Как часто вы отвлекаетесь на то, что происходит вокруг вас, или на посторонние звуки?','отвлекаюсь на окружающее',3,'i'],
+ ['Как часто вы встаёте с места (или сильно хотите встать) на встречах, совещаниях или в других ситуациях, когда вам требуется сидеть?','встаю с места',2,'h'],
+ ['Как часто вы чувствуете беспокойство или суетливость?','беспокойство, суетливость',3,'h'],
+ ['Как часто вам бывает трудно отдохнуть и расслабиться, когда у вас есть время для себя?','трудно расслабиться',3,'h'],
+ ['Как часто в общении с людьми вы обнаруживаете, что слишком много говорите?','слишком много говорю',3,'h'],
+ ['Когда вы разговариваете, как часто вы заканчиваете предложения за других людей, прежде чем они успеют закончить их сами?','заканчиваю фразы за других',2,'h'],
+ ['Как часто вы испытываете трудности с ожиданием своей очереди?','трудно ждать очереди',3,'h'],
+ ['Как часто вы прерываете других, когда они чем-то заняты?','прерываю других',2,'h']
+];
+const VERD=[
+ ['Скрининг на СДВГ отрицательный','По первой, скрининговой части опросника признаков СДВГ недостаточно. Если трудности с вниманием или организованностью всё же мешают жизни, это стоит обсудить с психологом: у них бывают и другие причины — тревога, усталость, недосып.'],
+ ['Симптомы, характерные для СДВГ у взрослых','По скрининговой части опросника симптомы очень похожи на СДВГ у взрослых. Это не диагноз, а повод для углублённой диагностики: подтвердить или исключить СДВГ может врач-психиатр. Обсудим результат и следующие шаги на встрече.']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const today=()=>{const d=new Date();return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()+' года'};
+let st={name:'',a:Array(18).fill(-1),i:0};
+
+function show(id){for(const s of document.querySelectorAll('#mot section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0)}
+const mark=(a,i)=>a[i]>=Q[i][2];
+function score(a){
+  const A=[0,1,2,3,4,5].filter(i=>mark(a,i)).length;
+  const all=Q.map((q,i)=>i).filter(i=>mark(a,i));
+  const ina=all.filter(i=>Q[i][3]==='i').length, hyp=all.filter(i=>Q[i][3]==='h').length;
+  return {A,all,ina,hyp,v:A>=4?1:0,sum:a.reduce((x,y)=>x+y,0)};
+}
+const code=s=>'ASRS1-'+s.a.join('');
+const dots=(n,of)=>'●'.repeat(n)+'○'.repeat(of-n);
+
+function resultHTML(s,r,forPsy){
+  const sc=(t,n,of,note)=>`<div class="sc ${n/of>=.67?'hi':n/of>=.34?'mid':''}"><div class="top"><b>${t}</b><span>${n} из ${of}</span></div><div class="track"><i style="width:${n/of*100}%"></i></div><small>${note}</small></div>`;
+  let h=`<div class="verdict ${r.v?'v3':'v0'}"><span class="tag">${esc(s.name?s.name+', ваш результат':'Результат')}</span><h2 style="margin-top:10px">${VERD[r.v][0]}</h2><p>${VERD[r.v][1]}</p></div>
+  <div class="card"><h2>ваши ответы</h2><p class="muted">Признак считается выраженным, если это бывает «иногда» или «часто» и чаще — порог у каждого вопроса свой, по официальному ключу.</p>
+  <div class="big"><div><span class="muted">скрининговая часть</span><strong>${r.A}</strong><span class="muted">из 6 (порог — 4)</span></div><div><span class="muted">всего признаков</span><strong>${r.all.length}</strong><span class="muted">из 18</span></div></div>
+  <div class="scale">${sc('Внимание и организованность',r.ina,9,'сосредоточенность, доведение дел до конца, забывчивость')}${sc('Гиперактивность и импульсивность',r.hyp,9,'беспокойство, трудно усидеть и подождать, перебивание')}</div>
+  ${r.all.length?`<h2 style="margin-top:26px">что выражено</h2><div class="scale">${r.all.map(i=>`<div class="sc ${s.a[i]===4?'hi':'mid'}"><div class="top"><b>${esc(Q[i][1][0].toUpperCase()+Q[i][1].slice(1))}</b><span>${ANS[s.a[i]].toLowerCase()}</span></div></div>`).join('')}</div>`:''}
+  <p class="note">Результат опросника не заменяет консультацию специалиста и не является диагнозом. Шкала: Adult ADHD Self-Report Scale (ASRS v1.1), R. Kessler, L. Adler и соавт., ВОЗ, 2004; русская адаптация — Д. В. Московченко и соавт., 2026. Подсчёт — по официальной инструкции: 4 и более признаков в первых шести вопросах.</p></div>`;
+  if(forPsy){
+    h+=`<div class="card"><h2>ответы по пунктам</h2><p class="muted">Часть A — вопросы 1–6 (скрининг), часть B — 7–18. Отмечены ответы на уровне порога и выше. Сумма баллов 0–72 (официально не используется): ${r.sum}.</p><div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Вопрос</th><th>Балл</th></tr></thead><tbody>${Q.map((q,i)=>`<tr class="${mark(s.a,i)?'hi':''}"><td>${i+1}${i<6?' A':''}</td><td>${esc(q[0])}<br><span class="muted">${ANS[s.a[i]]} · порог: «${ANS[q[2]].toLowerCase()}»</span></td><td class="n">${s.a[i]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row"><button id="copy-res" class="alt">Скопировать результат для клиента</button></div><p class="muted" id="copy-ok"></p></div>
+    <div class="card"><h2>карточка-картинка</h2><p class="muted">Сохраните или скопируйте: на компьютере — правой кнопкой по картинке, на телефоне — долгим нажатием.</p><img id="card-img" alt="Карточка результата" style="width:100%;border-radius:24px;border:1px solid var(--bluebg)"></div>`;
+  }
+  return h;
+}
+
+function message(s,r){
+  const L=['🧾 Шкала СДВГ у взрослых (ASRS)'+(s.name?' — '+s.name:''),'📅 '+today(),'',
+    (r.v?'🔷 ':'🟢 ')+VERD[r.v][0],'Скрининг (вопросы 1–6): '+r.A+' из 6  '+dots(r.A,6)+'  · порог 4',
+    'Внимание: '+r.ina+' из 9 · Гиперактивность/импульсивность: '+r.hyp+' из 9','',
+    'Ответы (0 — никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — очень часто; • — выражено):'];
+  Q.forEach((q,i)=>{if(i===6)L.push('— часть B —');L.push((mark(s.a,i)?'• ':'   ')+(i+1)+'. '+q[1]+' — '+s.a[i])});
+  L.push('','Код: '+code(s));
+  return L.join('\n');
+}
+
+function cardPNG(s,r){
+  const W=1080,P=72,BL='#478AB7',DP='#2F6690',INK='#505050',LB='#E6EFF6',BG='#FCFAF7';
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  const SER='"Cormorant Garamond",Georgia,serif',SAN='Roboto,Arial,sans-serif';
+  const wrap=(t,w,font)=>{x.font=font;const out=[];let line='';for(const wd of t.split(' ')){const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr}out.push(line);return out};
+  const vl=wrap(VERD[r.v][0],W-2*P-60,'500 62px '+SER);
+  const H=120+230+vl.length*66+40+230+18*58+2*70+120;
+  cv.width=W;cv.height=H;
+  const rr=(X,Y,w,h,rad,f)=>{x.beginPath();x.roundRect(X,Y,w,h,rad);x.fillStyle=f;x.fill()};
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
+  x.fillStyle=INK;x.font='400 26px '+SAN;x.textAlign='center';x.fillText('психолог-консультант · Анастасия Попова',W/2,56);x.fillRect(0,82,W,2);x.textAlign='left';
+  let y=120;const hh=230+vl.length*66;rr(P/2,y,W-P,hh,60,r.v?BL:LB);const on=r.v?'#FCFAF7':BL;
+  x.fillStyle=on;x.font='400 28px '+SAN;x.fillText('шкала СДВГ у взрослых · ASRS · '+today(),P+30,y+70);
+  x.font='500 46px '+SER;x.fillText(s.name||'клиент',P+30,y+130);
+  x.font='500 62px '+SER;vl.forEach((l,i)=>x.fillText(l,P+30,y+210+i*66));
+  y+=hh+40;
+  const bw=(W-2*P-48)/3;
+  [['скрининг',r.A,'из 6'],['внимание',r.ina,'из 9'],['гиперактивность',r.hyp,'из 9']].forEach((b,i)=>{const X=P+i*(bw+24);rr(X,y,bw,170,40,LB);x.fillStyle=INK;x.font='400 26px '+SAN;x.fillText(b[0],X+26,y+50);x.fillStyle=BL;x.font='500 84px '+SER;x.fillText(String(b[1]),X+26,y+140);const nw=x.measureText(String(b[1])).width;x.font='400 26px '+SAN;x.fillText(b[2],X+26+nw+12,y+138)});
+  y+=230;
+  const part=(t,from,to)=>{x.fillStyle=BL;x.font='500 40px '+SER;x.fillText(t,P,y);y+=12;
+    for(let i=from;i<to;i++){const v=s.a[i],m=mark(s.a,i);y+=58;x.fillStyle=m?'#333':'#7a7a7a';x.font=(m?'400':'300')+' 28px '+SAN;x.fillText((i+1)+'. '+Q[i][1],P,y);
+      for(let k=0;k<4;k++)rr(W-P-4*34+k*34,y-20,26,26,13,k<v?(m?(v>=4?DP:BL):'#A9C8DE'):LB);
+      x.fillStyle=LB;x.fillRect(P,y+18,W-2*P,1.5)}
+    y+=70};
+  part('часть A — скрининг',0,6);part('часть B',6,18);
+  x.fillStyle='#7a7a7a';x.font='300 22px '+SAN;x.fillText('Кружки — частота: 0 никогда … 4 очень часто; тёмные строки — выраженный признак. Не диагноз.',P,y);
+  return cv.toDataURL('image/png');
+}
+
+function finish(){
+  const r=score(st.a),msg=message(st,r),t=encodeURIComponent(msg);
+  $('s-res').innerHTML=resultHTML(st,r,false)+`<div class="card"><h2>отправьте ответы психологу</h2><p>Нажмите кнопку — откроется чат с готовым сообщением, останется нажать «Отправить».</p>
+   <div class="row"><a class="btn tg" href="https://t.me/${TG}?text=${t}" target="_blank" rel="noopener">Отправить в Telegram</a></div>
+   <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok">Если чат не открылся — скопируйте ответы и пришлите психологу в Telegram: @${TG}.</p></div>`;
+  show('s-res');
+  $('copy-msg').onclick=()=>copy(msg,'copy-msg-ok','Ответы скопированы — вставьте их в чат с психологом.');
+}
+function copy(text,outId,okText){const done=()=>{$(outId).textContent=okText};try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+
+function renderQ(){
+  const i=st.i;
+  $('q-count').textContent='Вопрос '+(i+1)+' из 18';
+  $('q-bar').style.width=(i/18*100)+'%';
+  $('q-text').textContent=Q[i][0];
+  $('q-opts').innerHTML=ANS.map((a,k)=>`<button class="opt" data-k="${k}" aria-pressed="${st.a[i]===k}"><b>${k}/</b>${a}</button>`).join('');
+}
+$('go').onclick=()=>{st.name=$('nm').value.trim().slice(0,60);st.i=0;renderQ();show('s-q')};
+$('q-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;st.a[st.i]=+b.dataset.k;for(const x of $('q-opts').children)x.setAttribute('aria-pressed',x===b);
+  setTimeout(()=>{if(st.i<17){st.i++;renderQ()}else finish()},220)};
+$('q-back').onclick=()=>{if(st.i>0){st.i--;renderQ()}else show('s-start')};
+
+function psy(){
+  const v=$('psy-in').value,m=v.match(/ASRS1-([0-4]{18})/);
+  if(!m){$('psy-err').textContent='Не нашла строку «Код: ASRS1-…» — проверьте, что сообщение вставлено целиком.';$('psy-out').innerHTML='';return}
+  $('psy-err').textContent='';
+  const nm=((v.match(/\(ASRS\) — (.*)/)||[])[1]||'').trim();
+  const s={name:nm,a:[...m[1]].map(Number)},r=score(s.a);
+  $('psy-out').innerHTML=resultHTML(s,r,true);
+  const txt=[(s.name?s.name+', ':'')+'результат шкалы СДВГ у взрослых (ASRS)',VERD[r.v][0]+'.',VERD[r.v][1],'','Скрининговая часть: '+r.A+' из 6 (порог — 4).','Внимание и организованность: '+r.ina+' из 9 признаков.','Гиперактивность и импульсивность: '+r.hyp+' из 9 признаков.','','Это результат опросника, а не диагноз. Обсудим его на встрече.'].join('\n');
+  $('copy-res').onclick=()=>copy(txt,'copy-ok','Текст для клиента скопирован.');
+  const draw=()=>{$('card-img').src=cardPNG(s,r)};draw();try{document.fonts.ready.then(draw)}catch(e){}
+}
+$('psy-go').onclick=psy;
+function route(){if(location.hash==='#psiholog')show('s-psy');else if(!$('s-psy').classList.contains('hidden'))show('s-start')}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
