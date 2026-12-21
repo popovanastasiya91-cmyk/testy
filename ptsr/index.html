@@ -104,6 +104,7 @@ body{margin:0;background:#FCFAF7}
     <textarea id="ev" maxlength="400"></textarea>
     <p class="f">Когда это произошло?</p>
     <div class="opts" id="when"></div>
+    <p class="muted hidden" id="when-err" style="color:var(--deep)">Выберите, пожалуйста, когда это произошло — тогда можно идти дальше.</p>
     <div class="row"><button class="alt" data-back="s-start">Назад</button><button id="ev-next">Дальше</button></div>
   </div>
 </section>
@@ -292,8 +293,8 @@ function renderQ(){
 
 $('go').onclick=()=>{st.name=$('nm').value.trim().slice(0,60);show('s-event')};
 $('when').innerHTML=WHEN.map((w,k)=>`<button class="opt" data-w="${k}" aria-pressed="false"><b>0${k+1}/</b>${w}</button>`).join('');
-$('when').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;st.when=+b.dataset.w;for(const x of $('when').children)x.setAttribute('aria-pressed',x===b)};
-$('ev-next').onclick=()=>{st.ev=$('ev').value;if(st.when<0){$('when').scrollIntoView({block:'center'});$('when').firstElementChild.focus();return}st.i=0;renderQ();show('s-q')};
+$('when').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;st.when=+b.dataset.w;$('when-err').classList.add('hidden');for(const x of $('when').children)x.setAttribute('aria-pressed',x===b)};
+$('ev-next').onclick=()=>{st.ev=$('ev').value;if(st.when<0){$('when-err').classList.remove('hidden');$('when').scrollIntoView({block:'center'});$('when').firstElementChild.focus();return}$('when-err').classList.add('hidden');st.i=0;renderQ();show('s-q')};
 for(const b of document.querySelectorAll('[data-back]'))b.onclick=()=>show(b.dataset.back);
 $('q-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;st.a[st.i]=+b.dataset.k;for(const x of $('q-opts').children)x.setAttribute('aria-pressed',x===b);
   setTimeout(()=>{if(st.i<17){st.i++;renderQ()}else finish()},220)};
