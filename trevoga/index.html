@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мои отношения с тревогой — тест</title>
-<meta name="description" content="Сколько тревоги у вас сейчас и что вы делаете, чтобы стало легче. Тест на 3–4 минуты.">
+<meta name="description" content="Сколько тревоги у вас сейчас и что вы делаете, чтобы стало легче. Тест на 4–5 минут.">
 <meta property="og:title" content="Мои отношения с тревогой — тест">
-<meta property="og:description" content="Сколько тревоги у вас сейчас и что вы делаете, чтобы стало легче. Тест на 3–4 минуты.">
+<meta property="og:description" content="Сколько тревоги у вас сейчас и что вы делаете, чтобы стало легче. Тест на 4–5 минут.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
@@ -91,9 +91,9 @@ body{margin:0;background:#FCFAF7}
 <section id="s-start">
   <div class="hero">
     <span class="tag">тест</span>
-    <h1>мои отношения с тревогой</h1>
+    <h1>Мои отношения с тревогой</h1>
     <p>Привет, я Настя, КПТ-психолог. Тревога умеет хорошо прятаться: снаружи человек собран и шутит, а сам в десятый раз проверяет, закрыта ли дверь. Давайте посмотрим, как это у вас: сколько тревоги сейчас и что вы обычно делаете, чтобы стало полегче.</p>
-    <div class="facts"><span>19 вопросов</span><span>3–4 минуты</span><span>результат сразу</span></div>
+    <div class="facts"><span>25 вопросов</span><span>4–5 минут</span><span>результат сразу</span></div>
   </div>
   <div class="card">
     <p>Отвечайте как есть, не раздумывая подолгу. Правильных ответов тут нет, и оценок никто не поставит.</p>
@@ -104,7 +104,7 @@ body{margin:0;background:#FCFAF7}
     <label class="agree"><input type="checkbox" id="ok"><span>Даю согласие: мои ответы и контакты получит в Telegram психолог Анастасия Попова</span></label>
     <p class="err" id="ok-err" role="alert"></p>
     <div class="row"><button id="go">Начать</button></div>
-    <p class="muted" style="margin-top:12px">Диагноз тест не ставит. Он помогает присмотреться к себе.</p>
+    <p class="muted" style="margin-top:12px">Тест поможет лучше понять себя, а диагностику проводит специалист.</p>
   </div>
 </section>
 
@@ -124,8 +124,8 @@ body{margin:0;background:#FCFAF7}
 <section id="s-psy" class="hidden">
   <div class="card">
     <h2>режим психолога</h2>
-    <p>Вставьте сообщение с результатом целиком (или строку «Код: ANX1-…») — ниже появятся все ответы по пунктам, итог и карточка-картинка.</p>
-    <textarea id="psy-in" placeholder="Код: ANX1-…"></textarea>
+    <p>Вставьте сообщение с результатом целиком (или строку «Код: ANX2-…») — ниже появятся все ответы по пунктам, итог и карточка-картинка.</p>
+    <textarea id="psy-in" placeholder="Код: ANX2-…"></textarea>
     <div class="row"><button id="psy-go">Показать</button></div>
     <p class="muted" id="psy-err"></p>
   </div>
@@ -141,6 +141,7 @@ const POST_URL='';
 const A1=['Ни разу','Несколько дней','Более недели','Почти каждый день'];
 const A2=['Никогда','Иногда','Часто','Почти всегда'];
 const L1='Как часто вас за последние 14 дней беспокоили следующие проблемы?';
+const LB='Как часто за последние 14 дней с вами такое бывало?';
 const L2='Как часто это про вас?';
 const G=[
  ['Вы нервничали, тревожились или испытывали сильный стресс','нервозность, тревога'],
@@ -151,6 +152,16 @@ const G=[
  ['Вы легко злились или раздражались','раздражительность'],
  ['Вы испытывали страх, словно должно произойти нечто ужасное','страх, что случится ужасное']
 ];
+// Телесные признаки: темы, о которых спрашивает шкала тревоги Бека, своими словами. В сумму GAD-7 не входят.
+const B=[
+ ['Сердце колотилось или билось чаще, хотя вы никуда не бежали','сердце колотится'],
+ ['Не хватало воздуха, хотелось вдохнуть поглубже','не хватает воздуха'],
+ ['Дрожали руки или подкашивались ноги','дрожь в руках или ногах'],
+ ['Кружилась голова','кружится голова'],
+ ['От волнения крутило живот или подташнивало','волнение отдаёт в живот'],
+ ['Бросало в жар или в пот, хотя вокруг было не жарко','бросает в жар или в пот']
+];
+const PRE=[...G,...B];
 // [утверждение, коротко, способ справляться]
 const H=[
  ['По несколько раз проверяю время, маршрут, документы или уже отправленное сообщение.','перепроверяю по несколько раз',0],
@@ -182,11 +193,11 @@ const W=[
 ];
 const LV=[
  [0,4,'Тревога сейчас почти не мешает','Судя по ответам, последние две недели прошли довольно спокойно.'],
- [5,9,'Лёгкая тревога','Тревога к вам заглядывает, но, похоже, пока не командует. Можно без спешки присмотреться, после чего она приходит.'],
+ [5,9,'Лёгкая тревога','Тревога иногда даёт о себе знать. Попробуйте понаблюдать, в какие моменты она появляется.'],
  [10,14,'Умеренная тревога','Похоже, тревоги сейчас немало, и она отнимает силы. Справляться в одиночку необязательно. С таким результатом стоит сходить к психологу или врачу и вместе разобраться, что происходит.'],
  [15,21,'Выраженная тревога','Похоже, последние две недели вам очень непросто. Сочувствую вам. Пожалуйста, не оставайтесь с этим в одиночку: сходите к психологу или врачу, можно прямо с этим результатом. С тревогой умеют работать, и просить о помощи нормально.']
 ];
-const N1=G.length,N=N1+H.length;
+const NG=G.length,N1=PRE.length,N=N1+H.length;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -195,12 +206,13 @@ let st={name:'',ct:'',a:Array(N).fill(-1),i:0};
 
 function show(id){for(const s of document.querySelectorAll('#mot section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0)}
 function score(a){
-  const g=a.slice(0,N1).reduce((x,y)=>x+y,0),w=[0,0,0,0];
+  const g=a.slice(0,NG).reduce((x,y)=>x+y,0),w=[0,0,0,0];
   H.forEach((h,i)=>w[h[2]]+=a[N1+i]);
   const mx=Math.max(...w);
-  return {g,l:LV.findIndex(z=>g>=z[0]&&g<=z[1]),w,top:mx>=4?[0,1,2,3].filter(k=>w[k]===mx):[]};
+  const b=B.map((q,i)=>i).filter(i=>a[NG+i]>=2);
+  return {g,b,hasB:a[NG]>=0,l:LV.findIndex(z=>g>=z[0]&&g<=z[1]),w,top:mx>=4?[0,1,2,3].filter(k=>w[k]===mx):[]};
 }
-const code=s=>'ANX1-'+s.a.join('');
+const code=s=>'ANX2-'+s.a.join('');
 const strip=(x,of)=>{const n=Math.round(x/of*9);return '▰'.repeat(n)+'▱'.repeat(9-n)};
 const names=r=>r.top.map(k=>W[k][0]).join(', ');
 
@@ -214,19 +226,20 @@ function zones(g){
 function resultHTML(s,r,forPsy){
   const order=[0,1,2,3].sort((x,y)=>r.w[y]-r.w[x]);
   const extra=r.l===0&&r.top.length?' При этом привычки, которыми часто успокаивают тревогу, у вас заметны. Бывает, что спокойно как раз потому, что на них уходит много сил. Присмотритесь, похоже ли это на вас.':'';
-  let h=`<div class="verdict ${r.l>=2?'v3':'v0'}"><span class="tag">${esc(s.name?s.name+', ваш результат':'Результат')}</span><h2 style="margin-top:10px">${LV[r.l][2]}</h2><p>${LV[r.l][3]}${extra}</p></div>
+  let h=`<div class="verdict ${r.l>=2?'v3':'v0'}"><span class="tag">${esc(s.name?s.name+', ваш результат':'Результат')}</span><h2 style="margin-top:10px">${LV[r.l][2]}</h2><p>${r.l===0&&r.b.length?'Судя по ответам, волнения в последние две недели было немного, а вот тело давало о себе знать.':LV[r.l][3]}${extra}</p></div>
   <div class="card"><h2>сколько сейчас тревоги</h2>
   <div class="big" style="grid-template-columns:1fr"><div><span class="muted">за последние две недели</span><strong>${r.g}</strong><span class="muted">из 21</span></div></div>
   ${zones(r.g)}</div>
+  ${r.hasB?`<div class="card"><h2>как откликается тело</h2>${r.b.length?`<p>За последние две недели часто бывало такое:</p><div class="scale">${r.b.map(i=>`<div class="sc"><div class="top"><b>${B[i][1][0].toUpperCase()+B[i][1].slice(1)}</b><span>${A1[s.a[NG+i]].toLowerCase()}</span></div></div>`).join('')}</div><p style="margin-top:18px">Так тело может откликаться на тревогу. Но у этих ощущений бывают и другие причины, поэтому расскажите о них врачу, особенно если они новые, сильные или повторяются.</p>`:'<p>Судя по ответам, тело сейчас довольно спокойно.</p>'}</div>`:''}
   <div class="card"><h2>что вы делаете, чтобы стало легче</h2>
   <div class="scale">${order.map(k=>`<div class="sc ${r.w[k]>=7?'hi':r.w[k]>=4?'mid':''}"><div class="top"><b>${W[k][0]}</b><span>${r.w[k]} из 9</span></div><div class="track"><i style="width:${r.w[k]/9*100}%"></i></div><small>${W[k][1]}</small></div>`).join('')}</div>
   ${r.top.length?'':'<p style="margin-top:18px">Ни одна из этих привычек у вас сильно не выделяется. Может быть, вы успокаиваете себя как-то иначе.</p>'}</div>`;
   if(r.top.length)h+=`<div class="card"><h2>к чему вы тянетесь чаще всего</h2>${r.top.map(k=>`<div class="way"><p><b>${W[k][0]}.</b> ${W[k][2]}</p><p class="try"><b>Попробуйте вот что.</b> ${W[k][3]}</p></div>`).join('')}
-   <p>Ругать себя за это не нужно: так вы себя успокаиваете, как умеете. Просто облегчения хватает ненадолго. В КПТ мы вместе разбираемся, какие мысли и страхи стоят за привычкой и что ещё может помочь.</p></div>`;
+   <p>Эти привычки помогают успокоиться, но ненадолго. В КПТ мы вместе разбираемся, откуда берётся тревога и как справляться с ней по-другому.</p></div>`;
   h+=`<div class="card" id="send"></div>
-  <p class="note">Это не диагноз, и консультацию специалиста тест не заменяет. Первая часть (вопросы 1–7) — шкала тревоги GAD-7 (R. Spitzer, K. Kroenke, J. Williams, B. Löwe, 2006). Вторая часть (вопросы 8–19) — авторские вопросы для самонаблюдения, они не входят в стандартную методику.</p>`;
+  <p class="note">Тест помогает лучше понять себя, а диагностику проводит специалист. Вопросы 1–7 — шкала тревоги GAD-7 (R. Spitzer, K. Kroenke, J. Williams, B. Löwe, 2006). Вопросы 8–25 авторские, для самонаблюдения. В вопросах 8–13 речь о телесных ощущениях, о которых спрашивает и шкала тревоги Бека; на общий балл они не влияют.</p>`;
   if(forPsy){
-    h=h.replace('<div class="card" id="send"></div>','')+`<div class="card"><h2>ответы по пунктам</h2><div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Вопрос</th><th>Балл</th></tr></thead><tbody>${s.a.map((v,i)=>{const p=i<N1;return `<tr class="${v===3?'hi':''}"><td>${i+1}</td><td>${esc(p?G[i][0]:H[i-N1][0])}<br><span class="muted">${(p?A1:A2)[v]}${p?'':' · '+W[H[i-N1][2]][0].toLowerCase()}</span></td><td class="n">${v}</td></tr>`}).join('')}</tbody></table></div>
+    h=h.replace('<div class="card" id="send"></div>','')+`<div class="card"><h2>ответы по пунктам</h2><div style="overflow-x:auto"><table><thead><tr><th>№</th><th>Вопрос</th><th>Балл</th></tr></thead><tbody>${s.a.map((v,i)=>{const p=i<N1;if(v<0)return '';return `<tr class="${v===3?'hi':''}"><td>${i+1}</td><td>${esc(p?PRE[i][0]:H[i-N1][0])}<br><span class="muted">${(p?A1:A2)[v]}${p?'':' · '+W[H[i-N1][2]][0].toLowerCase()}</span></td><td class="n">${v}</td></tr>`}).join('')}</tbody></table></div>
     <div class="row"><button id="copy-res" class="alt">Скопировать результат для клиента</button></div><p class="muted" id="copy-ok"></p></div>
     <div class="card"><h2>карточка-картинка</h2><p class="muted">Сохраните или скопируйте: на компьютере — правой кнопкой по картинке, на телефоне — долгим нажатием.</p><img id="card-img" alt="Карточка результата" style="width:100%;border-radius:24px;border:1px solid var(--bluebg)"></div>`;
   }
@@ -236,11 +249,13 @@ function resultHTML(s,r,forPsy){
 function message(s,r,short){
   const L=['🧾 Мои отношения с тревогой'+(s.name?' — '+s.name:''),'📅 '+today()];
   if(s.ct)L.push('✉️ Для связи: '+s.ct);
-  L.push('',['🟢','🔵','🔷','🔶'][r.l]+' '+LV[r.l][2],'Тревога (GAD-7): '+r.g+' из 21  '+strip(r.g,21),'','Способы справляться:');
+  L.push('',['🟢','🔵','🔷','🔶'][r.l]+' '+LV[r.l][2],'Тревога (GAD-7): '+r.g+' из 21  '+strip(r.g,21),...(r.hasB?['Тело: '+(r.b.length?r.b.map(i=>B[i][1]).join(', '):'выраженных ощущений нет')]:[]),'','Способы справляться:');
   W.forEach((w,k)=>L.push((r.top.includes(k)?'• ':'   ')+w[0]+'  '+strip(r.w[k],9)+'  '+r.w[k]+' из 9'));
   if(short){L.push('','Код: '+code(s));return L.join('\n')}
   L.push('','— за две недели (0 — ни разу … 3 — почти каждый день) —');
   G.forEach((q,i)=>L.push((s.a[i]>=2?'• ':'   ')+(i+1)+'. '+q[1]+' — '+s.a[i]));
+  L.push('— тело (та же шкала) —');
+  B.forEach((q,i)=>L.push((s.a[NG+i]>=2?'• ':'   ')+(NG+i+1)+'. '+q[1]+' — '+s.a[NG+i]));
   L.push('— привычки (0 — никогда … 3 — почти всегда) —');
   H.forEach((q,i)=>L.push((s.a[N1+i]>=2?'• ':'   ')+(N1+i+1)+'. '+q[1]+' — '+s.a[N1+i]));
   L.push('','Код: '+code(s));
@@ -253,13 +268,13 @@ function cardPNG(s,r){
   const SER='"Cormorant Garamond",Georgia,serif',SAN='Roboto,Arial,sans-serif';
   const wrap=(t,w,font)=>{x.font=font;const out=[];let line='';for(const wd of t.split(' ')){const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr}out.push(line);return out};
   const vl=wrap(LV[r.l][2],WW-2*P-60,'500 62px '+SER);
-  const H0=120+230+vl.length*66+40+250+4*100+60+N*58+2*82+90;
+  const H0=120+230+vl.length*66+40+250+4*100+60+N*58+3*82+90;
   cv.width=WW;cv.height=H0;
   const rr=(X,Y,w,h,rad,f)=>{x.beginPath();x.roundRect(X,Y,w,h,rad);x.fillStyle=f;x.fill()};
   x.fillStyle=BG;x.fillRect(0,0,WW,H0);
   x.fillStyle=INK;x.font='400 26px '+SAN;x.textAlign='center';x.fillText('психолог-консультант · Анастасия Попова',WW/2,56);x.fillRect(0,82,WW,2);x.textAlign='left';
   let y=120;const hh=230+vl.length*66;rr(P/2,y,WW-P,hh,60,r.l>=2?BL:LB);const on=r.l>=2?BG:BL;
-  x.fillStyle=on;x.font='400 28px '+SAN;x.fillText('мои отношения с тревогой · '+today(),P+30,y+70);
+  x.fillStyle=on;x.font='400 28px '+SAN;x.fillText('Мои отношения с тревогой · '+today(),P+30,y+70);
   x.font='500 46px '+SER;x.fillText(s.name||'клиент',P+30,y+130);
   x.font='500 62px '+SER;vl.forEach((l,i)=>x.fillText(l,P+30,y+210+i*66));
   y+=hh+40;
@@ -270,12 +285,12 @@ function cardPNG(s,r){
     rr(P,y+20,WW-2*P,14,7,LB);if(r.w[k])rr(P,y+20,(WW-2*P)*r.w[k]/9,14,7,r.w[k]>=7?DP:r.w[k]>=4?BL:'#A9C8DE');y+=100});
   y+=20;
   const part=(t,from,to)=>{x.fillStyle=BL;x.font='500 40px '+SER;x.fillText(t,P,y);y+=12;
-    for(let i=from;i<to;i++){const v=s.a[i];y+=58;x.fillStyle=v>=2?'#333':'#7a7a7a';x.font=(v>=2?'400':'300')+' 28px '+SAN;x.fillText((i+1)+'. '+(i<N1?G[i][1]:H[i-N1][1]),P,y);
+    for(let i=from;i<to;i++){const v=s.a[i];y+=58;x.fillStyle=v>=2?'#333':'#7a7a7a';x.font=(v>=2?'400':'300')+' 28px '+SAN;x.fillText((i+1)+'. '+(i<N1?PRE[i][1]:H[i-N1][1]),P,y);
       for(let k=0;k<3;k++)rr(WW-P-3*34+k*34,y-20,26,26,13,k<v?(v===3?DP:v===2?BL:'#A9C8DE'):LB);
       x.fillStyle=LB;x.fillRect(P,y+18,WW-2*P,1.5)}
     y+=70};
-  part('тревога за две недели',0,N1);part('привычки',N1,N);
-  x.fillStyle='#7a7a7a';x.font='300 22px '+SAN;x.fillText('Результат опросника, не диагноз.',P,y);
+  part('тревога за две недели',0,NG);if(r.hasB)part('тело',NG,N1);part('привычки',N1,N);
+  x.fillStyle='#7a7a7a';x.font='300 22px '+SAN;x.fillText('Результат теста. Диагностику проводит специалист.',P,y);
   return cv.toDataURL('image/png');
 }
 
@@ -294,7 +309,7 @@ const talk=(cls)=>`<a class="btn ${cls}" href="https://t.me/${TG}?text=${encodeU
 function sendManual(msg,failed){
   $('send').innerHTML=`<h2>пришлите мне ответы</h2><p>${failed?'Сами ответы до меня не дошли, такое бывает. ':''}Нажмите кнопку: откроется наш чат, сообщение уже будет готово. Останется нажать «Отправить».</p>
    <div class="row"><a class="btn tg" href="https://t.me/${TG}?text=${encodeURIComponent(message(st,score(st.a),true))}" target="_blank" rel="noopener">Отправить в Telegram</a></div>
-   <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok">Если чат не открылся, скопируйте ответы и пришлите мне в Telegram: @${TG}.</p>`;
+   <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok"></p>`;
   $('copy-msg').onclick=()=>copy(msg,'copy-msg-ok','Скопировано. Теперь вставьте ответы в чат со мной.');
 }
 async function finish(){
@@ -313,8 +328,8 @@ function renderQ(){
   const i=st.i,p=i<N1;
   $('q-count').textContent='Вопрос '+(i+1)+' из '+N;
   $('q-bar').style.width=(i/N*100)+'%';
-  $('q-lead').textContent=p?L1:L2;
-  $('q-text').textContent=p?G[i][0]:H[i-N1][0];
+  $('q-lead').textContent=i<NG?L1:p?LB:L2;
+  $('q-text').textContent=p?PRE[i][0]:H[i-N1][0];
   $('q-opts').innerHTML=(p?A1:A2).map((a,k)=>`<button class="opt" data-k="${k}" aria-pressed="${st.a[i]===k}"><b>${k}/</b>${a}</button>`).join('');
 }
 $('ok').onchange=()=>{if($('ok').checked)$('ok-err').textContent=''};
@@ -327,13 +342,13 @@ $('q-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||busy)return;
 $('q-back').onclick=()=>{if(busy)return;if(st.i>0){st.i--;renderQ()}else show('s-start')};
 
 function psy(){
-  const v=$('psy-in').value,m=v.match(/ANX1-([0-3]{19})/);
-  if(!m){$('psy-err').textContent='Не нашла строку «Код: ANX1-…» — проверьте, что сообщение вставлено целиком.';$('psy-out').innerHTML='';return}
+  const v=$('psy-in').value,m=v.match(/ANX2-([0-3]{25})/),old=v.match(/ANX1-([0-3]{19})/);
+  if(!m&&!old){$('psy-err').textContent='Не нашла строку «Код: ANX2-…» — проверьте, что сообщение вставлено целиком.';$('psy-out').innerHTML='';return}
   $('psy-err').textContent='';
   const nm=((v.match(/отношения с тревогой — (.*)/)||[])[1]||'').trim();
-  const s={name:nm,ct:'',a:[...m[1]].map(Number)},r=score(s.a);
+  const s={name:nm,ct:'',a:m?[...m[1]].map(Number):[...[...old[1].slice(0,7)].map(Number),...B.map(()=>-1),...[...old[1].slice(7)].map(Number)]},r=score(s.a);
   $('psy-out').innerHTML=resultHTML(s,r,true);
-  const txt=[(s.name?s.name+', ':'')+'результат теста «Мои отношения с тревогой»',LV[r.l][2]+' — '+r.g+' из 21.',LV[r.l][3],...(r.top.length?['','Чаще всего выручает: '+names(r).toLowerCase()+'.']:[]),'','Это не диагноз, а повод поговорить. Обсудим на встрече.'].join('\n');
+  const txt=[(s.name?s.name+', ':'')+'результат теста «Мои отношения с тревогой»',LV[r.l][2]+' — '+r.g+' из 21.',LV[r.l][3],...(r.top.length?['','Чаще всего выручает: '+names(r).toLowerCase()+'.']:[]),'','Давайте обсудим это на встрече.'].join('\n');
   $('copy-res').onclick=()=>copy(txt,'copy-ok','Текст для клиента скопирован.');
   const draw=()=>{$('card-img').src=cardPNG(s,r)};draw();try{document.fonts.ready.then(draw)}catch(e){}
 }
