@@ -16,7 +16,7 @@
 #mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d);--on:#FCFAF7;
   box-sizing:border-box;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
 #mot *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#FCFAF7}
+html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
 #mot .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
 #mot .top{border-bottom:1px solid var(--ink);text-align:center;padding:14px 0;font-weight:400;font-size:15px;margin:0 -16px 22px}
 #mot h1,#mot h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
@@ -79,6 +79,21 @@ body{margin:0;background:#FCFAF7}
 #mot .err{color:light-dark(#A33A2B,#F0A79B);font-size:15px;margin:8px 0 0;min-height:0}
 #mot .way{border-bottom:1px solid var(--blue);padding-bottom:8px;margin-bottom:18px}
 #mot .try{background:var(--bluebg);border-radius:24px;padding:16px 18px}
+#mot>.wrap>.top{color:var(--blue);border-bottom-color:var(--blue);white-space:nowrap;font:500 min(21px,4.9vw)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;padding:14px 8px 15px}
+#mot .quiet{color:var(--blue);text-underline-offset:3px}
+@media (max-width:700px){
+#mot{min-height:100dvh}
+#mot .wrap:has(#s-q:not(.hidden)){min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#mot .wrap:has(#s-q:not(.hidden))>.top{margin-bottom:12px;padding:11px 8px 12px}
+#mot #s-q:not(.hidden){flex:1;display:flex}
+#mot #s-q .card{flex:1;display:flex;flex-direction:column;margin:0;padding:22px 22px 18px;border-radius:36px}
+#mot #s-q .row{margin-top:14px}
+#mot #s-q .row button{min-height:42px;padding:8px 22px}
+#mot #s-q .bar{margin-bottom:12px}
+#mot #s-q .q{flex:1;display:flex;align-items:center;font-size:clamp(20px,min(6vw,3.7dvh),29px);line-height:1.25;padding:8px 0 10px;margin:0}
+#mot #s-q .opts{grid-auto-rows:minmax(clamp(46px,8.6dvh,88px),auto);margin:0}
+#mot #s-q .opt{font-size:clamp(17px,2.9dvh,20px);min-height:0;padding:8px}
+}
 #mot .hidden{display:none}
 #mot .ok{color:var(--blue);font-weight:400}
 @media (prefers-reduced-motion:reduce){#mot .bar i{transition:none}}
@@ -104,7 +119,7 @@ body{margin:0;background:#FCFAF7}
     <label class="agree"><input type="checkbox" id="ok"><span>Даю согласие: мои ответы и контакты получит в Telegram психолог Анастасия Попова</span></label>
     <p class="err" id="ok-err" role="alert"></p>
     <div class="row"><button id="go">Начать</button></div>
-    <p class="muted" style="margin-top:12px">Тест поможет лучше понять себя, а диагностику проводит специалист.</p>
+    <p class="muted" style="margin-top:12px">Тест поможет лучше понять себя.</p>
   </div>
 </section>
 
@@ -194,8 +209,8 @@ const W=[
 const LV=[
  [0,4,'Тревога сейчас почти не мешает','Судя по ответам, последние две недели прошли довольно спокойно.'],
  [5,9,'Лёгкая тревога','Тревога иногда даёт о себе знать. Попробуйте понаблюдать, в какие моменты она появляется.'],
- [10,14,'Умеренная тревога','Похоже, тревоги сейчас немало, и она отнимает силы. Справляться в одиночку необязательно. С таким результатом стоит сходить к психологу или врачу и вместе разобраться, что происходит.'],
- [15,21,'Выраженная тревога','Похоже, последние две недели вам очень непросто. Сочувствую вам. Пожалуйста, не оставайтесь с этим в одиночку: сходите к психологу или врачу, можно прямо с этим результатом. С тревогой умеют работать, и просить о помощи нормально.']
+ [10,14,'Умеренная тревога','Похоже, тревоги сейчас немало, и она отнимает силы. Если так продолжается уже давно, можно поговорить об этом с тем, кому вы доверяете, или со специалистом.'],
+ [15,21,'Выраженная тревога','Похоже, последние две недели вам очень непросто. Сочувствую вам. Справляться с этим в одиночку необязательно: поддержать могут и близкие, и врач, и психолог.']
 ];
 const NG=G.length,N1=PRE.length,N=N1+H.length;
 const $=id=>document.getElementById(id);
@@ -230,12 +245,12 @@ function resultHTML(s,r,forPsy){
   <div class="card"><h2>сколько сейчас тревоги</h2>
   <div class="big" style="grid-template-columns:1fr"><div><span class="muted">за последние две недели</span><strong>${r.g}</strong><span class="muted">из 21</span></div></div>
   ${zones(r.g)}</div>
-  ${r.hasB?`<div class="card"><h2>как откликается тело</h2>${r.b.length?`<p>За последние две недели часто бывало такое:</p><div class="scale">${r.b.map(i=>`<div class="sc"><div class="top"><b>${B[i][1][0].toUpperCase()+B[i][1].slice(1)}</b><span>${A1[s.a[NG+i]].toLowerCase()}</span></div></div>`).join('')}</div><p style="margin-top:18px">Так тело может откликаться на тревогу. Но у этих ощущений бывают и другие причины, поэтому расскажите о них врачу, особенно если они новые, сильные или повторяются.</p>`:'<p>Судя по ответам, тело сейчас довольно спокойно.</p>'}</div>`:''}
+  ${r.hasB?`<div class="card"><h2>как откликается тело</h2>${r.b.length?`<p>За последние две недели часто бывало такое:</p><div class="scale">${r.b.map(i=>`<div class="sc"><div class="top"><b>${B[i][1][0].toUpperCase()+B[i][1].slice(1)}</b><span>${A1[s.a[NG+i]].toLowerCase()}</span></div></div>`).join('')}</div><p style="margin-top:18px">Так тело может откликаться на тревогу. У этих ощущений бывают и другие причины, так что, если они сильные или беспокоят вас, загляните к врачу.</p>`:'<p>Судя по ответам, тело сейчас довольно спокойно.</p>'}</div>`:''}
   <div class="card"><h2>что вы делаете, чтобы стало легче</h2>
   <div class="scale">${order.map(k=>`<div class="sc ${r.w[k]>=7?'hi':r.w[k]>=4?'mid':''}"><div class="top"><b>${W[k][0]}</b><span>${r.w[k]} из 9</span></div><div class="track"><i style="width:${r.w[k]/9*100}%"></i></div><small>${W[k][1]}</small></div>`).join('')}</div>
   ${r.top.length?'':'<p style="margin-top:18px">Ни одна из этих привычек у вас сильно не выделяется. Может быть, вы успокаиваете себя как-то иначе.</p>'}</div>`;
   if(r.top.length)h+=`<div class="card"><h2>к чему вы тянетесь чаще всего</h2>${r.top.map(k=>`<div class="way"><p><b>${W[k][0]}.</b> ${W[k][2]}</p><p class="try"><b>Попробуйте вот что.</b> ${W[k][3]}</p></div>`).join('')}
-   <p>Ругать себя за это не нужно. Вы успокаиваетесь привычным способом, как умеете. Это нормально. Но можно научиться по-другому: в КПТ мы вместе разбираемся, откуда берётся тревога и что с ней делать.</p></div>`;
+   <p>Ругать себя за это не нужно. Вы успокаиваетесь привычным способом, как умеете. Это нормально. Но можно научиться по-другому.</p></div>`;
   h+=`<div class="card" id="send"></div>
   <p class="note">Тест помогает лучше понять себя, а диагностику проводит специалист. Вопросы 1–7 — шкала тревоги GAD-7 (R. Spitzer, K. Kroenke, J. Williams, B. Löwe, 2006). Вопросы 8–25 авторские, для самонаблюдения. В вопросах 8–13 речь о телесных ощущениях, о которых спрашивает и шкала тревоги Бека; на общий балл они не влияют.</p>`;
   if(forPsy){
@@ -305,9 +320,8 @@ async function deliver(id,text){
   }
   return false;
 }
-const talk=(cls)=>`<a class="btn ${cls}" href="https://t.me/${TG}?text=${encodeURIComponent('Здравствуйте! У меня есть результат теста «Мои отношения с тревогой», хочу его обсудить.')}" target="_blank" rel="noopener">Написать мне</a>`;
 function sendManual(msg,failed){
-  $('send').innerHTML=`<h2>пришлите мне ответы</h2><p>${failed?'Сами ответы до меня не дошли, такое бывает. ':''}Нажмите кнопку: откроется наш чат, сообщение уже будет готово. Останется нажать «Отправить».</p>
+  $('send').innerHTML=`<h2>последний шаг</h2><p>${failed?'Сами ответы до меня не дошли, такое бывает. ':''}Чтобы ответы дошли до меня, нажмите кнопку. Сообщение уже готово, останется его отправить.</p>
    <div class="row"><a class="btn tg" href="https://t.me/${TG}?text=${encodeURIComponent(message(st,score(st.a),true))}" target="_blank" rel="noopener">Отправить в Telegram</a></div>
    <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok"></p>`;
   $('copy-msg').onclick=()=>copy(msg,'copy-msg-ok','Скопировано. Теперь вставьте ответы в чат со мной.');
@@ -318,7 +332,7 @@ async function finish(){
   if(!POST_URL)return sendManual(msg,false);
   $('send').innerHTML='<h2>секундочку</h2><p role="status">Ваши ответы летят ко мне в Telegram…</p>';
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  if(await deliver(id,msg))$('send').innerHTML=`<h2>ответы у меня</h2><p role="status">Спасибо, что поделились. Ваш результат пришёл мне в Telegram, отправлять ничего не нужно. Захотите его обсудить — напишите.</p><div class="row">${talk('tg')}</div>`;
+  if(await deliver(id,msg))$('send').innerHTML=`<h2>ответы у меня</h2><p role="status">Спасибо, что поделились. Ваш результат пришёл мне в Telegram, отправлять ничего не нужно. Если захочется что-то спросить, я на связи <a class="quiet" href="https://t.me/${TG}" target="_blank" rel="noopener">в Telegram</a>.</p>`;
   else sendManual(msg,true);
 }
 function copy(text,outId,okText){const done=()=>{$(outId).textContent=okText};try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
