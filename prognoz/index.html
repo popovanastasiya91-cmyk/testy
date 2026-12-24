@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогноз тревоги</title>
+<meta name="claude:search" content="Игра на неделю для тех, кому тревожно. Человек записывает, что обещает тревога, потом сверяет с тем, что случилось, и видит счёт. Есть трёхминутная помощь для острого момента и задание на каждый день. Голубое небо с облаками, которые расходятся после каждой сверки.">
+<meta name="description" content="Тревога обещает ураган. Запишите её прогноз и сверьте, что было на самом деле. Игра на неделю.">
+<meta property="og:title" content="Прогноз тревоги">
+<meta property="og:description" content="Тревога обещает ураган. Запишите её прогноз и сверьте, что было на самом деле. Игра на неделю.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCFAF7,#141c23);--ink:light-dark(#4a4a4a,#dfe3e6);--dark:light-dark(#2c2c2c,#f3f4f5);--soft:light-dark(#6c6c6c,#a9b3bb);--blue:light-dark(#3A7CA8,#7DB3DA);--fill:light-dark(#3A7CA8,#2F6F9B);--pale:light-dark(#E6EFF6,#20303d);--sun:#F6C65B;--on:#FCFAF7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,12vw,68px);line-height:.92}
+h2{font-size:clamp(30px,7.4vw,40px);line-height:1.05;color:var(--blue);margin-bottom:12px}
+p{margin:0 0 12px}b{font-weight:500;color:var(--dark)}
+.muted{color:var(--soft);font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+#sky{position:relative;overflow:hidden;color:#fff;background:#2F6690}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sky .wrap{position:relative;min-height:min(62vh,470px);display:flex;flex-direction:column;padding-bottom:26px}
+.top{text-align:center;padding:14px 0;font:500 min(21px,4.5vw)/1.2 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+#sky h1{margin-top:8px}
+.say{align-self:flex-start;max-width:min(58%,300px);margin-top:auto;background:#fff;color:#2c2c2c;border-radius:22px 22px 4px 22px;padding:12px 16px;font-weight:400;font-size:16px;line-height:1.35}
+.say small{display:block;font-size:13px;color:#5d6b76;font-weight:400}
+.cl{transition:opacity 1.2s,transform 1.6s}
+button,.btn{font:inherit;font-weight:400;border:0;border-radius:99px;padding:13px 26px;min-height:50px;cursor:pointer;background:var(--fill);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.link{background:none;color:var(--blue);padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.big{display:grid;gap:10px;margin:20px 0 8px}
+.big button{width:100%;min-height:64px;font-size:19px}
+.card{border:1px solid var(--blue);border-radius:32px;padding:24px 22px;margin:16px 0}
+.pale{background:var(--pale);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.it{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--blue);padding:14px 0}
+.it:first-of-type{border-top:0}.it p{margin:0;color:var(--dark);font-weight:400;overflow-wrap:anywhere}
+.it button{flex:none;padding:8px 18px;min-height:44px}
+.opts{display:grid;margin:6px 0 4px}
+.opt{justify-content:flex-start;text-align:left;background:transparent;color:var(--dark);border-bottom:1px solid var(--blue);border-radius:0;padding:13px 8px;font-weight:300;font-size:18px;line-height:1.35}
+.opt[aria-pressed=true]{background:var(--fill);color:var(--on);border-radius:14px}
+textarea,input[type=date]{width:100%;font:inherit;font-size:17px;color:var(--dark);background:transparent;border:1px solid var(--blue);border-radius:20px;padding:12px 14px;min-height:50px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:400;color:var(--dark);margin:16px 0 6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+.val{font:500 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--blue);text-align:center;margin:10px 0 0}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}
+#flow .wrap{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#flow .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+#flow .hd{display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+.bar{height:3px;background:var(--pale)}.bar i{display:block;height:100%;background:var(--blue)}
+#flow .go{width:100%;min-height:56px}
+.air{width:min(64vw,250px);aspect-ratio:1;margin:18px auto;position:relative;display:grid;place-items:center;text-align:center}
+.air i{position:absolute;inset:0;border-radius:50%;background:var(--pale);transform:scale(.55)}
+.air.in i{transform:scale(1);transition:transform 4s ease-in-out}.air.out i{transform:scale(.55);transition:transform 6s ease-in-out}
+.air span{position:relative;font:500 34px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--blue)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.score div{background:var(--pale);border-radius:24px;padding:14px;font-size:14px;line-height:1.3;color:var(--ink)}
+.score .num{display:block;font-size:50px;line-height:1;color:var(--blue)}
+.days{display:flex;gap:6px;margin:0 0 14px}.days i{flex:1;height:8px;border-radius:9px;background:var(--pale)}.days i.on{background:var(--sun)}
+.pale .days i:not(.on){background:light-dark(#c6d9e7,#36495a)}
+#pic{display:block;width:100%;border-radius:28px}
+footer{padding:8px 0 40px}
+[hidden]{display:none!important}
+@media(min-width:600px){#sky svg{left:110px}}
+@media(prefers-reduced-motion:reduce){.cl,.air.in i,.air.out i{transition:none}.air i{transform:scale(.9)!important}}
+</style>
+</head>
+<body>
+<header id="sky">
+<svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6690"/><stop offset="1" stop-color="#7FB2D3"/></linearGradient>
+<g id="c"><path d="M22 60a22 22 0 0 1 4-43 33 33 0 0 1 62-4 25 25 0 0 1 32 22 14 14 0 0 1-3 25z"/></g>
+</defs>
+<rect x="-1500" y="-60" width="3400" height="530" fill="url(#g1)"/>
+<g id="sunny"><circle cx="318" cy="128" r="62" fill="#F6C65B" opacity=".25"/><circle cx="318" cy="128" r="42" fill="#F6C65B"/></g>
+<g id="clouds"></g>
+<path d="M-1500 372H0q90-46 190-14t210-22H1900v134H-1500z" fill="#A9C8DE"/>
+<path d="M-1500 418H0q120-44 220-12t180-14H1900v78H-1500z" fill="#E6EFF6"/>
+<g transform="translate(232 284) scale(.88)">
+<ellipse cx="72" cy="140" rx="62" ry="8" fill="#8fb0c7"/>
+<path d="M52 104v32M92 104v32" stroke="#2c4a60" stroke-width="5" stroke-linecap="round"/>
+<path d="M24 108a30 30 0 0 1 2-58 43 43 0 0 1 82-6 33 33 0 0 1 10 64z" fill="#fff"/>
+<path d="M24 108a30 30 0 0 1-22-22q50 18 132-6a33 33 0 0 1-16 28z" fill="#D3E2ED"/>
+<path d="M124 78l26-32" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M148 48l12-40" stroke="#2c4a60" stroke-width="3" stroke-linecap="round"/>
+<g fill="none" stroke="#2c4a60" stroke-width="3" stroke-linecap="round"><path id="brow" d="M46 50l12-6M88 44l12 6"/><path id="mouth" d="M64 86q9-9 18 0"/></g>
+<circle cx="54" cy="62" r="4.5" fill="#2c4a60"/><circle cx="92" cy="62" r="4.5" fill="#2c4a60"/>
+<path d="M62 100l11 6 11-6v14l-11-5-11 5z" fill="#F6C65B"/>
+</g>
+</svg>
+<div class="wrap"><div class="top">психолог-консультант · Анастасия Попова</div>
+<h1>Прогноз<br>тревоги</h1>
+<div class="say"><small>Тревога, ведущая прогноза</small><span id="say"></span></div></div>
+</header>
+<main id="home"><div class="wrap">
+<div class="big"><button data-a="sos">Накрыло прямо сейчас</button><button class="alt" data-a="fc">Записать прогноз тревоги</button></div>
+<div id="hbody"></div>
+<footer><p class="muted">Записи хранятся только в этом браузере, я их не вижу. Открывайте игру по той же ссылке и на том же устройстве. Если почистить браузер или долго не заходить, записи могут пропасть.</p>
+<button class="link" data-a="help">Когда нужна помощь быстрее</button><br><button class="link" data-a="wipe" id="wipe">Удалить все мои записи</button></footer>
+</div></main>
+<main id="flow" hidden><div class="wrap"></div></main>
+<script>
+{
+const TG='chum_moood',KEY='prognoz-trevogi-1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl=(n,a,b,c)=>{const d=n%10,h=n%100;return d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c};
+const iso=(k=0)=>{const d=new Date();d.setDate(d.getDate()+k);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const human=s=>s===iso()?'сегодня':s===iso(1)?'завтра':(+s.slice(8))+' '+MES[+s.slice(5,7)-1];
+
+const HAB=['Проверяю и контролирую','Берусь за дела, лишь бы не сидеть','Гадаю, что обо мне подумали','Прокручиваю «а вдруг»'];
+const TASK=[
+['Выберите мелочь, где ошибка ничем серьёзным не грозит, и проверьте её один раз. Потянет вернуться — подождите минут пятнадцать и посмотрите, что станет с тревогой.',
+ 'Посчитайте, сколько раз за день захотелось что-то перепроверить. Менять ничего не нужно, просто считайте.',
+ 'Отправьте одно обычное сообщение, не перечитывая его. Запишите прогноз: что из-за этого случится?',
+ 'Когда потянет проверить, сначала спросите себя: я сейчас узнаю что-то новое или просто хочу успокоиться?',
+ 'Оставьте одну мелочь без плана: что будет на ужин или какой дорогой пойти домой.',
+ 'Отдайте небольшое дело кому-то другому и не спрашивайте, как продвигается. Прогноз запишите сюда.',
+ 'Вспомните, какое задание далось труднее всего, и повторите его. Стало ли хоть немного легче?'],
+['Прежде чем взяться за дела, решите, что сегодня будет достаточно. Например, помыть посуду, а шкаф не трогать. Сделали — на сегодня всё.',
+ 'Посидите пять минут без дела и без телефона. Заметьте, что тревога говорит про эти пять минут.',
+ 'Оставьте одно неважное дело на завтра. Запишите прогноз: что из-за этого случится?',
+ 'Когда руки потянутся к уборке или работе, спросите себя: это нужно сделать или мне сейчас тревожно?',
+ 'Отдохните до того, как всё закончите. Хватит пятнадцати минут.',
+ 'Сделайте одно мелкое дело не на отлично, а просто нормально. И оставьте так.',
+ 'Вспомните, какое задание далось труднее всего, и повторите его. Стало ли хоть немного легче?'],
+['Когда покажется, что о вас плохо подумали, возьмите листок и разделите пополам. Слева запишите, что вы точно видели и слышали, справа — что додумали. И сравните.',
+ 'Захочется спросить «всё нормально?» — подождите час. Возможно, вопрос отпадёт сам.',
+ 'Скажите о какой-нибудь мелочи прямо: какое кино хочется или куда лучше сесть. Запишите прогноз, как на это отреагируют.',
+ 'После разговора, который крутится в голове, придумайте три других объяснения, почему человек так ответил.',
+ 'Вас похвалят — просто скажите «спасибо». Без «да ладно, ерунда».',
+ 'Вспомните, о чьих неловких словах вы сами думали дольше пяти минут на этой неделе. Много таких?',
+ 'Вспомните, какое задание далось труднее всего, и повторите его. Стало ли хоть немного легче?'],
+['Спросите себя: «Я могу что-нибудь сделать с этим сегодня?» Если да, сделайте один маленький шаг. Если нет, запишите мысль и договоритесь с собой вернуться к ней, скажем, в шесть вечера.',
+ 'Посчитайте, сколько «а вдруг» пришло за день. Спорить с ними не нужно, просто считайте.',
+ 'Возьмите самое громкое «а вдруг» и запишите его как прогноз. Коротко и так, чтобы потом можно было проверить.',
+ 'К одному «а вдруг» придумайте ещё два продолжения: хорошее и самое обычное. Какое больше похоже на жизнь?',
+ 'Выделите для тревожных мыслей пятнадцать минут вечером. Придут раньше — скажите им: «Вечером поговорим».',
+ 'Вспомните прошлогоднее «а вдруг», из-за которого вы плохо спали. Чем всё закончилось?',
+ 'Вспомните, какое задание далось труднее всего, и повторите его. Стало ли хоть немного легче?']
+];
+const BODY=['Сердце колотится','Трудно вдохнуть поглубже','Крутит живот','Дрожат руки или ноги','Ком в горле','Кружится голова','Где-то ещё'];
+const ACT=['Вернуться к тому, от чего отвлекла тревога','Пройтись десять минут','Сделать одно маленькое дело до конца','Подождать пятнадцать минут и ничего не проверять','Поболтать с кем-то о чём угодно, кроме тревоги'];
+const RES=['Не сбылось','Сбылось отчасти','Сбылось','Пока непонятно'];
+const SAFE=['Нет, всё шло своим чередом','Немного','Да, ещё как'];
+
+let S={v:1,habit:-1,fs:[],done:[],draft:null};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let F=S.draft&&Date.now()-S.draft.at<36e5?S.draft:null,tick=null;
+
+const checked=()=>S.fs.filter(f=>f.res>=0);
+const open=()=>S.fs.filter(f=>f.res<0).sort((a,b)=>a.due<b.due?-1:1);
+
+const CL=[[-10,166,1.3],[120,176,1.15],[232,62,1.1],[268,118,1.05],[60,232,.95]];
+$('clouds').innerHTML=CL.map(c=>`<g class="cl"><use href="#c" transform="translate(${c[0]} ${c[1]}) scale(${c[2]})" fill="#C3D6E4"/></g>`).join('');
+function sky(){
+  const n=checked().length,late=open().filter(f=>f.due<=iso()).length;
+  [...$('clouds').children].forEach((g,i)=>{const gone=CL.length-1-i<n;g.style.opacity=gone?0:.95;g.style.transform=gone?'translateX(60px)':''});
+  $('say').textContent=n>=5?'Ладно. Сегодня без урагана. Наверное.':late?'Ну что, сверяем? Я волнуюсь.':n?'В этот раз точно ураган. Почти точно.':S.fs.length?'Прогноз принят. Готовьте зонт!':'Завтра ураган. Источник: мне так кажется.';
+  $('mouth').setAttribute('d',n>=5?'M64 82q9 8 18 0':n?'M64 84h18':'M64 86q9-9 18 0');
+}
+function home(){
+  $('home').hidden=$('sky').hidden=false;$('flow').hidden=true;sky();
+  const o=open(),c=checked(),d=S.done.length,today=S.done[d-1]===iso();
+  let h='';
+  if(!S.fs.length)h+=`<div class="card"><h2>как это работает</h2><p>Привет, я Настя, КПТ-психолог. Тревога похожа на ведущую прогноза погоды, которая каждый день обещает ураган. Говорит уверенно, вот мы и верим.</p><p>Давайте неделю её проверять. Запишите, что она обещает. Потом вернитесь и отметьте, что было на самом деле. За каждую сверку с неба уходит одно облако, даже если прогноз сбылся.</p></div>`;
+  else h+=`<div class="card"><h2>${o.length?'ждут сверки':'всё сверено'}</h2>${o.length?o.map(f=>`<div class="it"><div><p>${esc(f.text)}</p><span class="muted">${f.due<=iso()?'пора сверить':'сверить '+human(f.due)}</span></div><button class="${f.due<=iso()?'':'alt'}" data-a="chk" data-id="${f.id}">Сверить</button></div>`).join(''):'<p>Новых прогнозов пока нет. Появится тревожная мысль — записывайте.</p>'}</div>`;
+  h+=`<div class="card pale"><h2>задание дня</h2>`;
+  if(S.habit<0)h+=`<p>Что вы чаще делаете, когда тревожно? Под это подберу задания на неделю.</p><div class="opts">${HAB.map((x,i)=>`<button class="opt" data-a="hab" data-i="${i}">${x}</button>`).join('')}</div>`;
+  else{
+    h+=`<div class="days" role="img" aria-label="Сделано заданий: ${d} из 7">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<d?'on':''}"></i>`).join('')}</div>`;
+    h+=today&&d<7?`<p>На сегодня готово. Следующее задание будет завтра.</p>`:d>=7?`<p>Все семь заданий позади. Загляните в счёт, а потом можно выбрать другую привычку и пройти ещё неделю.</p>`:`<p>${TASK[S.habit][d]}</p><p class="muted">Пропустили день — ничего страшного, задание подождёт.</p><div class="row"><button data-a="task">Сделано</button></div>`;
+    h+=`<button class="link" data-a="rehab">Выбрать другую привычку</button>`;
+  }
+  h+='</div>';
+  if(c.length)h+=scoreHTML(c);
+  $('hbody').innerHTML=h;
+  if(c.length)draw(c);
+}
+function verdict(c){
+  const n=c.length,y=c.filter(f=>f.res===2).length,p=c.filter(f=>f.res===1).length;
+  const a=`Тревога обещала ${n} ${pl(n,'ураган','урагана','ураганов')}.`;
+  const b=y?`${pl(y,'Пришёл','Пришли','Пришло')} ${y}.`:p?'Целиком не пришёл ни один.':n===1?'Он не пришёл.':'Не пришёл ни один.';
+  return {n,y,p,a,b};
+}
+function scoreHTML(c){
+  const v=verdict(c),avg=Math.round(c.reduce((s,f)=>s+f.bel,0)/v.n),bad=v.n>2&&v.y*2>=v.n,safe=c.filter(f=>f.safe===2).length;
+  return `<div class="card" id="score"><h2>ваш счёт</h2><p><b>${v.a} ${v.b}</b></p>
+  <div class="score"><div><span class="num">${v.n-v.y-v.p}</span>не сбылось</div><div><span class="num">${v.p}</span>отчасти</div><div><span class="num">${v.y}</span>сбылось</div></div>
+  <p>${bad?'Похоже, неделя правда непростая, и дело не только в тревоге. Перечитайте, что вам помогало справляться. И не оставайтесь с этим в одиночку: расскажите кому-то, кому доверяете.':`Когда вы записывали прогнозы, вы верили им в среднем на ${avg}%. Сравните с тем, сколько сбылось.`}</p>
+  ${safe?`<p>В ${safe} ${pl(safe,'случае','случаях','случаях')} вы сильно подстраховались. В следующий раз попробуйте подстраховаться чуть меньше и посмотрите, что будет.</p>`:''}
+  <details><summary>Все сверки</summary>${c.map(f=>`<div class="it"><div><p>${esc(f.text)}</p><span class="muted">${RES[f.res].toLowerCase()} · вера в прогноз ${f.bel}%</span>${f.fact?`<div>${esc(f.fact)}</div>`:''}${f.cope?`<div><b>Помогло:</b> ${esc(f.cope)}</div>`:''}</div></div>`).join('')}</details>
+  <p style="margin-top:18px">Карточка на память. Самих записей на ней нет, только счёт. Чтобы сохранить, нажмите на неё и подержите.</p><img id="pic" alt="${esc(v.a+' '+v.b)}">
+  ${v.n>2||S.done.length>6?`<p style="margin-top:18px" class="muted">Если захочется разобрать свои прогнозы вместе, <a style="color:var(--blue)" href="https://t.me/${TG}" target="_blank" rel="noopener">напишите мне в Telegram</a>.</p>`:''}</div>`;
+}
+function draw(c){
+  const paint=()=>{const im=$('pic');if(!im)return;const v=verdict(c),k=document.createElement('canvas'),x=k.getContext('2d');k.width=1080;k.height=1080;
+    const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#2F6690');g.addColorStop(1,'#7FB2D3');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+    x.fillStyle='rgba(246,198,91,.25)';x.beginPath();x.arc(850,250,170,0,7);x.fill();x.fillStyle='#F6C65B';x.beginPath();x.arc(850,250,115,0,7);x.fill();
+    const cloud=new Path2D('M22 60a22 22 0 0 1 4-43 33 33 0 0 1 62-4 25 25 0 0 1 32 22 14 14 0 0 1-3 25z');
+    [[640,270,2.2],[880,330,1.6],[560,130,1.5],[900,90,1.5],[420,300,1.3]].slice(0,Math.max(0,5-v.n)).forEach(q=>{x.save();x.translate(q[0],q[1]);x.scale(q[2],q[2]);x.fillStyle='#C3D6E4';x.fill(cloud);x.restore()});
+    x.fillStyle='#E6EFF6';x.beginPath();x.moveTo(0,930);x.quadraticCurveTo(300,840,600,910);x.quadraticCurveTo(850,960,1080,880);x.lineTo(1080,1080);x.lineTo(0,1080);x.fill();
+    const SF='"Cormorant Garamond",Georgia,serif';x.fillStyle='#fff';x.font='500 52px '+SF;x.fillText('Прогноз тревоги',72,120);
+    x.font='500 100px '+SF;let y=490;for(const t of [v.a,v.b]){let l='';for(const w of t.split(' ')){const q=l?l+' '+w:w;if(x.measureText(q).width>936&&l){x.fillText(l,72,y);y+=100;l=w}else l=q}x.fillText(l,72,y);y+=116}
+    x.fillStyle='#2F6690';x.font='500 36px '+SF;x.fillText('психолог-консультант · Анастасия Попова',72,1020);
+    im.src=k.toDataURL('image/png')};
+  paint();try{document.fonts.ready.then(paint)}catch(e){}
+}
+
+const opts=(f,a,multi)=>`<div class="opts">${a.map((t,i)=>`<button class="opt" data-f="${f}" data-v="${i}" ${multi?'data-m="1"':''} aria-pressed="${multi?(F[f]||[]).includes(i):F[f]===i}">${t}</button>`).join('')}</div>`;
+const area=(f,ph)=>`<textarea id="t-${f}" data-t="${f}" maxlength="400" placeholder="${ph}" aria-label="${ph}">${esc(F[f])}</textarea>`;
+const range=(f,max,step,u,a,b)=>`<div class="val" id="v-${f}">${F[f]}${u}</div><input type="range" id="r-${f}" data-r="${f}" data-u="${u}" min="0" max="${max}" step="${step}" value="${F[f]}" aria-label="${a} — ${b}"><div class="ends"><span>${a}</span><span>${b}</span></div>`;
+const has=f=>()=>!!(F[f]||'').trim(),any=f=>()=>F[f]>=0;
+const FLOW={
+sos:[
+ ()=>({q:'Вы здесь. Давайте потихоньку',b:`<p>Насколько сильно накрыло?</p>${range('b0',10,1,'','спокойно','сильнее некуда')}<p class="muted" style="margin-top:18px">Если болит в груди, не получается дышать, теряете сознание или такое с вами впервые, звоните 112. Пусть врач посмотрит.</p>`}),
+ ()=>({q:'Где тревога в теле?',b:`<p>Можно отметить несколько. Прогонять ничего не нужно, только заметить.</p>${opts('body',BODY,1)}`}),
+ ()=>({q:'Минута без спешки',b:`<div class="air" id="air"><i></i><span id="airt">вдох</span></div><p style="text-align:center">Вдыхайте обычно, выдыхайте чуть дольше. Если так неудобно, дышите как дышится и просто смотрите на круг.</p><p class="muted" style="text-align:center" id="left">Ещё 60 секунд</p>`,n:'Дальше',on:breathe}),
+ ()=>({q:'Что сейчас обещает тревога?',b:`<p>Запишите её словами, как есть.</p>${area('text','Например: не справлюсь, и все это увидят')}<p class="muted" style="margin-top:12px">Это прогноз. Сбудется он или нет, пока никто не знает.</p>`,n:has('text')()?'Дальше':'Пропустить',skip:1}),
+ ()=>({q:'Одно маленькое действие',b:`<p>Тревога может пойти с вами, ждать её ухода не нужно. Что сделаете прямо сейчас?</p>${opts('act',ACT)}`,ok:any('act')}),
+ ()=>({q:'Как вы сейчас?',b:`${range('b1',10,1,'','спокойно','сильнее некуда')}`}),
+ ()=>({q:F.b1<F.b0?'Стало чуть тише':'Пока не отпустило',b:`<p>${F.b1<F.b0?`Было ${F.b0}, стало ${F.b1}. Тревога поднялась и пошла на спад.`:'Так бывает. Тревоге нужно время, она редко уходит за три минуты. Это не значит, что вы что-то сделали не так.'}</p><p><b>Ваш следующий шаг:</b> ${ACT[F.act].toLowerCase()}.</p>${(F.text||'').trim()?'<p>А мысль можно записать как прогноз и потом сверить.</p><div class="row"><button class="alt" data-a="tofc">Записать как прогноз</button></div>':''}${F.b1>=8?'<p style="margin-top:16px">Если совсем тяжело, не оставайтесь в одиночку. Позвоните близкому человеку.</p><button class="link" data-a="help">Куда ещё можно позвонить</button>':''}`,n:'На главную'})
+],
+fc:[
+ ()=>({q:'Что обещает тревога?',b:`<p>Напишите так, чтобы потом можно было проверить. Не «всё будет плохо», а «опоздаю, и на меня накричат».</p>${area('text','Тревога говорит, что…')}`,ok:has('text')}),
+ ()=>({q:'Насколько вы ей верите?',b:`${range('bel',100,5,'%','ни капли','полностью')}`}),
+ ()=>({q:'Когда станет ясно?',b:`<p>В этот день вернитесь сюда и сверьте.</p>${opts('when',['Сегодня','Завтра','Через три дня','Через неделю','Выбрать дату'])}${F.when===4?`<input type="date" id="t-date" data-t="date" min="${iso()}" value="${esc(F.date)}" aria-label="Дата сверки">`:''}`,ok:()=>F.when>=0&&(F.when<4||!!F.date),n:'Записать прогноз'})
+],
+chk:[
+ ()=>({q:'Сверяем погоду',b:`<div class="card pale"><span class="muted">Тревога обещала</span><p style="margin:4px 0 0;overflow-wrap:anywhere"><b>${esc(cur().text)}</b></p></div>${opts('res',RES)}`,ok:any('res')}),
+ ()=>({q:'Что было на самом деле?',b:`<p>Одной-двумя фразами, только факты.</p>${area('fact','На самом деле…')}${F.res>0?`<label for="t-cope">Что помогло вам справиться?</label>${area('cope','Мне помогло…')}`:''}`,skip:1,n:'Дальше'}),
+ ()=>({q:'Вы подстраховывались?',b:`<p>Например, проверяли по десять раз, готовились до ночи или обошли ситуацию стороной.</p>${opts('safe',SAFE)}`,ok:any('safe'),n:'Готово'}),
+ ()=>({q:['Ураган не пришёл','Прошёл дождик','Ураган был, и вы его пережили'][F.res],b:`<p>${['Запомните этот день. Тревога говорила очень уверенно, а вышло иначе.','Что-то сбылось, что-то нет. Сравните: было ли так же страшно, как обещала тревога?','Иногда тревога угадывает. Мне жаль, что так вышло. Посмотрите ещё раз, что помогло вам справиться: это пригодится.'][F.res]}</p>${F.safe===2&&F.res===0?'<p>Тревога, скорее всего, скажет: «Это потому, что мы подстраховались». Проверьте её. В следующий раз подстрахуйтесь чуть меньше.</p>':''}<p>С неба ушло ещё одно облако.</p>`,n:'Посмотреть на небо'})
+],
+help:[()=>({q:'Когда нужна помощь быстрее',b:`<p>Эта игра помогает замечать тревогу, но врача и живого человека рядом она не заменит.</p><p><b>Звоните 112</b>, если есть угроза жизни, сильная боль в груди, не получается дышать или есть мысли причинить себе вред.</p><p><b>Поговорить с психологом по телефону</b> можно круглосуточно и анонимно: <a style="color:var(--blue);white-space:nowrap" href="tel:+74959895050">8 (495) 989-50-50</a>, горячая линия МЧС России. Помощь бесплатная, но междугородний звонок оплачивается по вашему тарифу. Если вы в другой стране, поищите местную линию поддержки.</p><p><b>Загляните к врачу</b>, если тревога держится неделями, мешает спать, есть и работать.</p>`,n:'Понятно'})]
+};
+const cur=()=>S.fs.find(f=>f.id===F.id)||{};
+function start(k,x={}){F={k,s:0,at:Date.now(),b0:5,b1:5,bel:70,...x};flow()}
+function flow(){
+  clearInterval(tick);S.draft=F;save();
+  if(F.k==='chk'&&!cur().text){return quit()}
+  const L=FLOW[F.k],st=L[F.s](),w=$('flow').firstElementChild;
+  $('home').hidden=$('sky').hidden=true;$('flow').hidden=false;
+  const end=F.s===L.length-1&&F.k!=='fc';
+  w.innerHTML=`<div class="hd">${end?'<span></span>':`<button class="link" data-a="back">Назад</button>`}<button class="link" data-a="quit">Закрыть</button></div><div class="bar"><i style="width:${(F.s+1)/L.length*100}%"></i></div><div class="body"><h2 tabindex="-1" style="outline:0">${st.q}</h2>${st.b}</div><button class="go" data-a="next">${st.n||'Дальше'}</button>`;
+  valid();window.scrollTo(0,0);w.querySelector('h2').focus({preventScroll:true});
+  if(st.on)st.on();
+}
+function valid(){const st=FLOW[F.k][F.s](),b=document.querySelector('#flow .go');b.disabled=!!st.ok&&!st.ok();if(st.n)b.textContent=st.n}
+function quit(){clearInterval(tick);F=null;S.draft=null;save();home();window.scrollTo(0,0)}
+function breathe(){
+  let t=0;const a=$('air');
+  const step=()=>{if(!a.isConnected)return;const p=t%10;if(p===0||p===4){a.className='air '+(p?'out':'in');$('airt').textContent=p?'выдох':'вдох'}
+    $('left').textContent=t<60?`Ещё ${60-t} ${pl(60-t,'секунда','секунды','секунд')}`:'Минута прошла. Можно дальше или побыть ещё.';t++};
+  requestAnimationFrame(()=>requestAnimationFrame(step));tick=setInterval(step,1000);
+}
+function next(){
+  const L=FLOW[F.k];
+  if(F.k==='fc'&&F.s===2){const due=F.when===4?F.date:iso([0,1,3,7][F.when]);S.fs.push({id:Date.now().toString(36),text:F.text.trim(),bel:F.bel,due,res:-1});return quit()}
+  if(F.k==='chk'&&F.s===0&&F.res===3){cur().due=iso(1);return quit()}
+  if(F.k==='chk'&&F.s===2)Object.assign(cur(),{res:F.res,fact:(F.fact||'').trim(),cope:F.res?(F.cope||'').trim():'',safe:F.safe});
+  if(F.k==='sos'&&F.s===4&&!F.seen){F.b1=F.b0;F.seen=1}
+  if(F.s<L.length-1){F.s++;flow()}else quit();
+}
+let sure=0;
+const ACTS={
+  sos:()=>start('sos'),fc:()=>start('fc'),help:()=>start('help'),chk:b=>start('chk',{id:b.dataset.id}),
+  tofc:()=>start('fc',{text:F.text}),back:()=>{if(F.s){F.s--;flow()}else quit()},quit,next,
+  hab:b=>{S.habit=+b.dataset.i;if(S.done.length>=7)S.done=[];save();home()},
+  rehab:()=>{S.habit=-1;save();home()},
+  task:()=>{S.done.push(iso());save();home()},
+  wipe:b=>{if(!sure){sure=1;b.textContent='Точно удалить? Вернуть не получится';setTimeout(()=>{sure=0;b.textContent='Удалить все мои записи'},5000);return}
+    sure=0;S={v:1,habit:-1,fs:[],done:[],draft:null};save();b.textContent='Записи удалены';home();window.scrollTo(0,0);setTimeout(()=>b.textContent='Удалить все мои записи',4000)}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.a)return ACTS[b.dataset.a](b);
+  if(b.dataset.f){const f=b.dataset.f,v=+b.dataset.v;
+    if(b.dataset.m){const a=F[f]||[];F[f]=a.includes(v)?a.filter(x=>x!==v):[...a,v];b.setAttribute('aria-pressed',F[f].includes(v))}
+    else{F[f]=v;if(f==='when')return flow();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)}
+    save();valid()}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+  if(d.t){F[d.t]=e.target.value;save();valid()}
+  if(d.r){F[d.r]=+e.target.value;$('v-'+d.r).textContent=F[d.r]+d.u;save()}});
+F?flow():home();
+}
+</script>
+</body>
+</html>
