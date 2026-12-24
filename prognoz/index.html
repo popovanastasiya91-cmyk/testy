@@ -52,11 +52,11 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .big{display:grid;gap:10px;margin:20px 0 8px}
 .big button{width:100%;min-height:60px}
-.card{border:1px solid var(--blue);border-radius:32px;padding:24px 22px;margin:16px 0}
+.card{display:flow-root;border:1px solid var(--blue);border-radius:32px;padding:24px 22px;margin:16px 0}
 .pale{background:var(--pale);border-color:transparent}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .it{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--blue);padding:14px 0}
-.it:first-of-type{border-top:0}.it p{margin:0;color:var(--dark);overflow-wrap:anywhere}
+.it:first-of-type,.pic+.it{border-top:0}.it p{margin:0;color:var(--dark);overflow-wrap:anywhere}
 .it button:not(.link){flex:none;padding:8px 18px;min-height:44px}
 .opts{display:grid;margin:6px 0 4px}
 .opt{justify-content:flex-start;text-align:left;background:transparent;color:var(--dark);border-bottom:1px solid var(--blue);border-radius:0;padding:13px 8px;line-height:1.35}
@@ -100,6 +100,8 @@ footer{padding:8px 0 40px}
 <div class="big"><button data-a="sos">Накрыло прямо сейчас</button><button class="alt" data-a="fc">Записать прогноз тревоги</button></div>
 <div id="hbody"></div>
 <button class="alt" data-a="share" style="width:100%;min-height:60px;margin:8px 0 20px">Поделиться со своим психологом</button>
+<section class="card" id="me"><h2>Где меня найти</h2><p>В канале и Инстаграме я пишу о психологии. А если захочется разобраться вместе, напишите мне.</p>
+<div class="row"><a class="btn alt" href="https://t.me/psy_popcorn" target="_blank" rel="noopener">Телеграм-канал</a><a class="btn alt" href="https://www.instagram.com/chum_nastya/" target="_blank" rel="noopener">Инстаграм</a><a class="btn alt" href="https://t.me/chum_moood?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener">Записаться на сессию</a></div></section>
 <footer><p class="muted">Записи хранятся только в этом браузере. Я увижу их, только если вы сами отправите. Открывайте игру по той же ссылке и на том же устройстве. Если почистить браузер или долго не заходить, записи могут пропасть. Прогноз с напоминанием в календаре откроется в любом случае.</p>
 <button class="link" data-a="how">Как это работает</button><br><button class="link" data-a="help">Когда нужна помощь быстрее</button><br><button class="link" data-a="wipe" id="wipe">Удалить все мои записи</button></footer>
 </div></main>
@@ -198,7 +200,7 @@ function home(){
   const o=open(),c=checked(),d=S.done.length,today=S.done[d-1]===iso();
   let h='';
   if(!S.fs.length)h+=`<div class="card"><h2>Как это работает</h2>${pic('me','side me')}${INTRO}</div>`;
-  else h+=`<div class="card"><h2>${o.length?'Ждут сверки':'Всё сверено'}</h2>${o.length?o.map(f=>`<div class="it"><div><p>${esc(f.text)}</p><span class="muted">${f.due<=iso()?'пора сверить':'сверить '+human(f.due)}</span><br><button class="link" data-a="edit" data-id="${f.id}" style="font-size:15px;padding:8px 0">Изменить</button></div><button class="${f.due<=iso()?'':'alt'}" data-a="chk" data-id="${f.id}">Сверить</button></div>`).join(''):'<p>Новых прогнозов пока нет. Появится тревожная мысль — записывайте.</p>'}</div>`;
+  else h+=`<div class="card"><h2>${o.length?'Ждут сверки':'Всё сверено'}</h2>${pic(o.length?'check':'clear','side')}${o.length?o.map(f=>`<div class="it"><div><p>${esc(f.text)}</p><span class="muted">${f.due<=iso()?'пора сверить':'сверить '+human(f.due)}</span><br><button class="link" data-a="edit" data-id="${f.id}" style="font-size:15px;padding:8px 0">Изменить</button></div><button class="${f.due<=iso()?'':'alt'}" data-a="chk" data-id="${f.id}">Сверить</button></div>`).join(''):'<p>Новых прогнозов пока нет. Появится тревожная мысль — записывайте.</p>'}</div>`;
   h+=`<div class="card pale"><h2>Задание дня</h2>${S.habit<0?'':pic(['lock','dishes','talk','spin'][S.habit],'side')}`;
   if(S.habit<0)h+=`<p>Что вы чаще делаете, когда тревожно? Под это подберу задания на неделю.</p><div class="opts">${HAB.map((x,i)=>`<button class="opt" data-a="hab" data-i="${i}">${x}</button>`).join('')}</div>`;
   else{
