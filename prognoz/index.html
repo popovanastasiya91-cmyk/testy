@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Прогноз тревоги</title>
-<meta name="claude:search" content="Игра на неделю для тех, кому тревожно. Человек записывает, что обещает тревога, потом сверяет с тем, что случилось, и видит счёт. Есть трёхминутная помощь для острого момента и задание на каждый день. Голубое небо с облаками, которые расходятся после каждой сверки.">
+<meta name="claude:search" content="Игра на неделю для тех, кому тревожно. Человек записывает, что обещает тревога, потом сверяет с тем, что случилось, и видит счёт. Есть трёхминутная помощь для острого момента и задание на каждый день. Рисованное зимнее небо с облаками, которые расходятся после каждой сверки, и картинки в арочных окнах.">
 <meta name="description" content="Тревога обещает ураган. Запишите её прогноз и сверьте, что было на самом деле. Игра на неделю.">
 <meta property="og:title" content="Прогноз тревоги">
 <meta property="og:description" content="Тревога обещает ураган. Запишите её прогноз и сверьте, что было на самом деле. Игра на неделю.">
@@ -29,6 +29,11 @@ p{margin:0 0 12px}b{font-weight:500;color:var(--dark)}
 #sky h1{margin-top:8px}
 .say{align-self:flex-start;max-width:min(58%,300px);margin-top:auto;background:#fff;color:#2c2c2c;border-radius:22px 22px 4px 22px;padding:12px 16px;font-weight:400;font-size:16px;line-height:1.35}
 .say small{display:block;font-size:13px;color:#5d6b76;font-weight:400}
+.pic{display:block;height:min(27vh,236px);margin:0 auto 18px}
+.pic.side{float:right;height:150px;margin:0 0 10px 16px;shape-outside:inset(0)}
+@media(max-width:600px){.pic.side{float:none;height:180px;margin:4px auto 18px}}
+@media(max-width:600px){.pic.low{height:125px;margin-bottom:10px}}
+@media(max-height:700px){#flow .pic:not(.keep){display:none}}
 .cl{transition:opacity 1.2s,transform 1.6s}
 button,.btn{font:inherit;font-weight:400;border:0;border-radius:99px;padding:13px 26px;min-height:50px;cursor:pointer;background:var(--fill);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
@@ -58,9 +63,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
 .bar{height:3px;background:var(--pale)}.bar i{display:block;height:100%;background:var(--blue)}
 #flow .go{width:100%;min-height:56px}
 .air{width:min(64vw,250px);aspect-ratio:1;margin:18px auto;position:relative;display:grid;place-items:center;text-align:center}
-.air i{position:absolute;inset:0;border-radius:50%;background:var(--pale);transform:scale(.55)}
+.air i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#FFE3A0 0 38%,#F9DDA0 39%,light-dark(#D5E5F0,#2c4458) 72%);transform:scale(.55)}
 .air.in i{transform:scale(1);transition:transform 4s ease-in-out}.air.out i{transform:scale(.55);transition:transform 6s ease-in-out}
-.air span{position:relative;font:500 34px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--blue)}
+.air span{position:relative;font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;color:#1F4A6D}
 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .score div{background:var(--pale);border-radius:24px;padding:14px;font-size:14px;line-height:1.3;color:var(--ink)}
 .score .num{display:block;font-size:50px;line-height:1;color:var(--blue)}
@@ -74,28 +79,47 @@ footer{padding:8px 0 40px}
 </style>
 </head>
 <body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="kH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4A6D"/><stop offset=".5" stop-color="#5F97BC"/><stop offset=".8" stop-color="#F5DDB4"/></linearGradient>
+<linearGradient id="kN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17395A"/><stop offset="1" stop-color="#5E93B8"/></linearGradient>
+<linearGradient id="kD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F88B0"/><stop offset=".8" stop-color="#F8E2B8"/></linearGradient>
+<linearGradient id="kG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24445D"/><stop offset="1" stop-color="#8AA9BD"/></linearGradient>
+<linearGradient id="cL" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff"/><stop offset="1" stop-color="#B5CDDE"/></linearGradient>
+<linearGradient id="cD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C0D0"/><stop offset="1" stop-color="#557791"/></linearGradient>
+<linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C5DAE8"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F88B0"/><stop offset="1" stop-color="#1F4A6D"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9B0" stop-opacity="0"/></radialGradient>
+<clipPath id="arch"><path d="M0 100a100 100 0 0 1 200 0v130H0z"/></clipPath>
+<path id="cp" d="M18 62c-14 0-20-9-17-19 2-8 10-12 17-10 1-13 12-21 24-18C48 4 62-1 75 4c11 4 17 13 17 23 12-2 22 5 22 17 0 11-8 18-19 18z"/>
+<g id="cl"><use href="#cp" fill="url(#cL)"/><path d="M42 15c6 1 10 4 13 9M92 27c-6 0-11 3-14 8M18 33c5 1 8 3 10 7" fill="none" stroke="#9DBBD0" stroke-width="1.6" stroke-linecap="round"/></g>
+<g id="cd"><use href="#cp" fill="url(#cD)"/><path d="M42 15c6 1 10 4 13 9M92 27c-6 0-11 3-14 8M18 33c5 1 8 3 10 7" fill="none" stroke="#C6D8E4" stroke-width="1.6" stroke-linecap="round"/></g>
+<g id="fir"><path d="M0-46c3 9 7 14 12 18h-5c3 7 7 11 12 14h-6c3 7 7 11 13 14H-26c6-3 10-7 13-14h-6c5-3 9-7 12-14h-5c5-4 9-9 12-18z" fill="#1F4A6D"/><path d="M0-46c3 9 7 14 12 18h-5c3 7 7 11 12 14h-6c3 7 7 11 13 14H4C8-14 5-30 0-46z" fill="#3A739C"/><path d="M0-46c2 6 4 10 7 13-4 2-9 2-14 0 3-3 5-7 7-13z" fill="#fff"/><path d="M-2 0h4v6h-4z" fill="#17395A"/></g>
+<g id="hs"><path d="M-22-22h44v24h-44z" fill="#8C4F3F"/><path d="M6-22h16v24H6z" fill="#6F3C31"/><path d="M-28-20L-14-40h30l12 20z" fill="url(#sn)"/><path d="M10-50h7v14h-7z" fill="#6F3C31"/><path d="M-16-15h9v10h-9zM10-15h8v10h-8z" fill="#FFD978"/><path d="M-3-14h8V2h-8z" fill="#3F2A26"/></g>
+<g id="um"><path d="M0 2v46q0 6-6 5" fill="none" stroke="#17395A" stroke-width="2.6" stroke-linecap="round"/><path d="M-40 6C-36-20-18-32 0-32s36 12 40 38q-7-6-13-6T13 6Q7 0 0 0t-13 6q-7-6-14-6t-13 6z" fill="#D9705A"/><path d="M0-32c18 0 36 12 40 38q-7-6-13-6T13 6Q12-18 0-32z" fill="#B95444"/><path d="M0-32c-8 10-12 24-13 38" fill="none" stroke="#F0A08C" stroke-width="1.4"/><path d="M0-32v-6" stroke="#17395A" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="ps"><path d="M-7-8V8M6-8V8" stroke="#17395A" stroke-width="7" stroke-linecap="round"/><path d="M-9-58C-17-42-20-22-21-6q21 8 42 0C20-22 17-42 9-58z" fill="#F6C24F"/><path d="M3-58c4 18 5 38 4 55q8-1 14-3C20-22 17-42 9-58z" fill="#DE9F2E"/><path d="M-13-62c0-11 6-18 13-18s13 7 13 18c0 7-6 10-13 10s-13-3-13-10z" fill="#F6C24F"/><path d="M2-80c7 1 11 8 11 18 0 6-5 9-10 10 4-8 4-20-1-28z" fill="#DE9F2E"/><path d="M0-50v42" stroke="#C98A1F" stroke-width="1.2"/></g>
+</defs></svg>
 <header id="sky">
 <svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<defs>
-<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6690"/><stop offset="1" stop-color="#7FB2D3"/></linearGradient>
-<g id="c"><path d="M22 60a22 22 0 0 1 4-43 33 33 0 0 1 62-4 25 25 0 0 1 32 22 14 14 0 0 1-3 25z"/></g>
-</defs>
-<rect x="-1500" y="-60" width="3400" height="530" fill="url(#g1)"/>
-<g id="sunny"><circle cx="318" cy="128" r="62" fill="#F6C65B" opacity=".25"/><circle cx="318" cy="128" r="42" fill="#F6C65B"/></g>
+<rect x="-1500" y="-60" width="3400" height="530" fill="url(#kH)"/>
+<circle cx="314" cy="126" r="110" fill="url(#gl)"/><circle cx="314" cy="126" r="38" fill="#FFD978"/>
+<path d="M-1500 340L-900 250l300 70 260-90 220 80L-60 300l64-46 40 30 54-62 58 60 40-26 62 52 60-58 66 50 60-34 200 60 300-80 300 70 656-20v170H-1500z" fill="#7FA9C6"/>
+<path d="M98 222l-19 22 10-2 7 8 9-9 9 5zM4 254l-14 10 9 1 7 5 5-6 6 0zM318 250l-14 14 9-1 8 7 6-6 8-1z" fill="#F4F9FC"/>
 <g id="clouds"></g>
-<path d="M-1500 372H0q90-46 190-14t210-22H1900v134H-1500z" fill="#A9C8DE"/>
-<path d="M-1500 418H0q120-44 220-12t180-14H1900v78H-1500z" fill="#E6EFF6"/>
-<g transform="translate(232 284) scale(.88)">
-<ellipse cx="72" cy="140" rx="62" ry="8" fill="#8fb0c7"/>
-<path d="M52 104v32M92 104v32" stroke="#2c4a60" stroke-width="5" stroke-linecap="round"/>
-<path d="M24 108a30 30 0 0 1 2-58 43 43 0 0 1 82-6 33 33 0 0 1 10 64z" fill="#fff"/>
-<path d="M24 108a30 30 0 0 1-22-22q50 18 132-6a33 33 0 0 1-16 28z" fill="#D3E2ED"/>
-<path d="M124 78l26-32" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M148 48l12-40" stroke="#2c4a60" stroke-width="3" stroke-linecap="round"/>
-<g fill="none" stroke="#2c4a60" stroke-width="3" stroke-linecap="round"><path id="brow" d="M46 50l12-6M88 44l12 6"/><path id="mouth" d="M64 86q9-9 18 0"/></g>
-<circle cx="54" cy="62" r="4.5" fill="#2c4a60"/><circle cx="92" cy="62" r="4.5" fill="#2c4a60"/>
-<path d="M62 100l11 6 11-6v14l-11-5-11 5z" fill="#F6C65B"/>
-</g>
-</svg>
+<g transform="translate(0 -16)"><path d="M-1500 336H-120q90-34 170-18t150 18 130-12 120 8H1900v156H-1500z" fill="#A9CADF"/>
+<use href="#hs" transform="translate(54 318) scale(.9)"/><path d="M66 268q-8-9 0-17t-1-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<use href="#fir" transform="translate(14 324) scale(.95)"/><use href="#fir" transform="translate(98 324) scale(.75)"/><use href="#fir" transform="translate(122 330) scale(1.05)"/><use href="#fir" transform="translate(-70 336) scale(1.2)"/><use href="#fir" transform="translate(-104 338) scale(.85)"/><use href="#fir" transform="translate(392 336) scale(1.1)"/><use href="#fir" transform="translate(452 340) scale(1.4)"/><use href="#fir" transform="translate(-330 340) scale(1.3)"/><use href="#fir" transform="translate(520 338) scale(.9)"/></g>
+<path d="M-1500 420H0q110-46 214-20t186-16H1900v88H-1500z" fill="url(#sn)"/>
+<g transform="translate(236 292) scale(.86)">
+<ellipse cx="72" cy="142" rx="66" ry="8" fill="#8FB3CB"/>
+<g transform="translate(140 6) rotate(12) scale(1.05)"><use href="#um"/></g>
+<path d="M52 108v26M92 108v26" stroke="#17395A" stroke-width="5" stroke-linecap="round"/><path d="M44 130h12v8H38q0-6 6-8zM86 130h12v8H80q0-6 6-8z" fill="#F6C24F"/>
+<path d="M118 84q14-6 16-26" fill="none" stroke="#DCE9F2" stroke-width="9" stroke-linecap="round"/>
+<path d="M26 112C6 112-4 100 0 86c3-11 13-17 23-15-1-18 13-30 30-27 8-14 28-20 45-13 15 6 23 18 22 32 17-3 28 8 28 23 0 16-11 26-26 26z" fill="url(#cL)" transform="translate(0 -2)"/>
+<path d="M53 42c8 1 14 5 18 12M120 61c-8 0-14 4-18 10M23 69c7 1 11 4 13 9" fill="none" stroke="#A9C4D6" stroke-width="2" stroke-linecap="round"/>
+<g fill="none" stroke="#17395A" stroke-width="3" stroke-linecap="round"><path id="brow" d="M46 60l12-6M88 54l12 6"/><path id="mouth" d="M64 92q9-9 18 0"/></g>
+<circle cx="54" cy="72" r="4.2" fill="#17395A"/><circle cx="92" cy="72" r="4.2" fill="#17395A"/><ellipse cx="42" cy="84" rx="7" ry="4" fill="#E9A08F" opacity=".6"/><ellipse cx="104" cy="84" rx="7" ry="4" fill="#E9A08F" opacity=".6"/>
+<path d="M60 104l13 6 13-6v15l-13-6-13 6z" fill="#D9705A"/><circle cx="73" cy="111" r="3.4" fill="#B95444"/>
+</g></svg>
 <div class="wrap"><div class="top">психолог-консультант · Анастасия Попова</div>
 <h1>Прогноз<br>тревоги</h1>
 <div class="say"><small>Тревога, ведущая прогноза</small><span id="say"></span></div></div>
@@ -161,24 +185,53 @@ let F=S.draft&&Date.now()-S.draft.at<36e5?S.draft:null,tick=null;
 const checked=()=>S.fs.filter(f=>f.res>=0);
 const open=()=>S.fs.filter(f=>f.res<0).sort((a,b)=>a.due<b.due?-1:1);
 
-const CL=[[-10,166,1.3],[120,176,1.15],[232,62,1.1],[268,118,1.05],[60,232,.95]];
-$('clouds').innerHTML=CL.map(c=>`<g class="cl"><use href="#c" transform="translate(${c[0]} ${c[1]}) scale(${c[2]})" fill="#C3D6E4"/></g>`).join('');
+const CL=[[-22,150,1.25],[112,172,1.2],[222,66,1.2],[270,112,1.15],[44,196,.8]];
+const drops=(x,y,n,w,c='#fff',o=.55)=>`<path d="${Array.from({length:n},(_,i)=>`M${x+w*i/n+(i%3)*3} ${y+(i*37%23)}l-4 13`).join('')}" stroke="${c}" stroke-width="1.8" stroke-linecap="round" opacity="${o}"/>`;
+$('clouds').innerHTML=CL.map((c,i)=>`<g class="cl"><g transform="translate(${c[0]} ${c[1]}) scale(${c[2]})">${i===2||i===3?'':drops(18,68,9,86)}<use href="#c${i%2?'l':'d'}"/></g></g>`).join('');
+// Картинки: вид из арочного окна, 200×230
+const at=(id,x,y,s=1,r=0)=>`<use href="#${id}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+const bg=k=>`<rect width="200" height="230" fill="url(#${k})"/>`;
+const sun=(x,y,s=20)=>`<circle cx="${x}" cy="${y}" r="${s*3}" fill="url(#gl)"/><circle cx="${x}" cy="${y}" r="${s}" fill="#FFD978"/>`;
+const snow=(y=186)=>`<path d="M0 ${y}q52-18 104-5t96-7v60H0z" fill="url(#sn)"/>`;
+const far='<path d="M0 172l34-34 22 18 34-46 36 42 22-18 52 40v60H0z" fill="#7FA9C6"/><path d="M90 110l-13 17 8-1 6 6 6-6 6 2z" fill="#F4F9FC"/>';
+const who=(x,y,s=1)=>`<ellipse cx="${x}" cy="${y+12*s}" rx="${26*s}" ry="${4*s}" fill="#17395A" opacity=".25"/>`+at('ps',x,y,s);
+const withUm=(x,y,s=1)=>at('um',x+17*s,y-84*s,s*1.05,6)+who(x,y,s);
+const PIC={
+ storm:()=>bg('kG')+at('cd',-30,34,1.3)+at('cd',84,18,1.3)+drops(0,112,24,205,'#fff',.6)+drops(10,150,20,190,'#fff',.4)+snow()+withUm(98,192,.95),
+ pass:()=>bg('kD')+sun(136,72,22)+far+at('cl',-34,52,1)+at('cd',118,92,.8)+snow()+at('fir',28,196,.9)+at('fir',178,194,1.1)+who(98,198,.85),
+ window:()=>bg('kN')+at('cd',-14,40,1)+at('cd',96,58,1)+drops(0,112,20,200)+'<path d="M100 0v190M0 104h200" stroke="#F4F9FC" stroke-width="6"/><rect y="188" width="200" height="42" fill="#F4F9FC"/><rect y="188" width="200" height="6" fill="#C5DAE8"/><path d="M52 160h34v18q0 10-10 10H62q-10 0-10-10z" fill="#D9705A"/><path d="M74 160h12v18q0 10-10 10h-4q4-14 2-28z" fill="#B95444"/><path d="M86 165q12 0 10 9t-12 7" fill="none" stroke="#B95444" stroke-width="4"/><path d="M62 152q-5-7 0-13t0-13M75 152q-5-7 0-13t0-13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="M126 184l44-7 6 9-44 4z" fill="#F6C24F"/><path d="M126 184l6 6 44-4v4H132q-6 0-6-6z" fill="#DE9F2E"/>',
+ path:()=>bg('kD')+sun(100,112,20)+far+'<path d="M0 168q60-14 100-8t100-4v80H0z" fill="#A9CADF"/>'+at('fir',22,182,1)+at('fir',52,172,.7)+at('fir',176,182,1.2)+at('fir',146,170,.6)+snow(194)+'<path d="M60 230q26-20 34-32t8-36q8 24 14 36t30 32z" fill="#F5DDB4"/>'+who(102,196,.7),
+ tv:()=>bg('kN')+'<rect y="178" width="200" height="52" fill="#17395A"/><path d="M84 66L62 34M112 66l26-36" stroke="#F4F9FC" stroke-width="3" stroke-linecap="round"/><path d="M52 164l-8 24M148 164l8 24" stroke="#6F3C31" stroke-width="7" stroke-linecap="round"/><rect x="26" y="62" width="148" height="106" rx="18" fill="#B95444"/><rect x="26" y="62" width="148" height="100" rx="18" fill="#D9705A"/><rect x="38" y="73" width="98" height="78" rx="14" fill="url(#kD)"/><circle cx="155" cy="92" r="8" fill="#F6C24F"/><circle cx="155" cy="116" r="8" fill="#F5DDB4"/><path d="M147 134h16M147 141h16" stroke="#8C4F3F" stroke-width="3" stroke-linecap="round"/>'+at('cd',50,82,.65)+'<path d="M82 126l-8 12h9l-5 11 15-16h-9l5-7z" fill="#FFD978"/>'+drops(56,126,4,18)+drops(100,126,4,18),
+ dial:()=>bg('kN')+'<circle cx="100" cy="118" r="78" fill="#DE9F2E"/><circle cx="100" cy="118" r="71" fill="#FCFAF7"/><path d="M52 146A56 56 0 0 1 72 70" fill="none" stroke="#FFD978" stroke-width="13"/><path d="M75 68a56 56 0 0 1 50 0" fill="none" stroke="#8DB4CF" stroke-width="13"/><path d="M128 70a56 56 0 0 1 20 76" fill="none" stroke="#1F4A6D" stroke-width="13"/><g font-family="Cormorant Garamond,Georgia,serif" font-size="14" font-weight="600" fill="#1F4A6D" text-anchor="middle"><text x="70" y="166">ясно</text><text x="129" y="166">ураган</text></g><g id="needle" style="transform-origin:100px 118px;transition:transform .25s"><path d="M96 124l4-58 4 58z" fill="#D9705A"/></g><circle cx="100" cy="118" r="8" fill="#17395A"/>',
+ moon:()=>bg('kN')+'<circle cx="126" cy="70" r="60" fill="url(#gl)" opacity=".6"/><path d="M140 40a34 34 0 1 0 18 50 28 28 0 0 1-18-50z" fill="#FFE9B0"/><g fill="#fff"><circle cx="46" cy="66" r="1.8"/><circle cx="70" cy="38" r="1.5"/><circle cx="30" cy="104" r="1.5"/><circle cx="176" cy="112" r="1.8"/><circle cx="84" cy="88" r="1.3"/></g><path d="M0 178q60-22 110-8t90-8v70H0z" fill="#3A739C"/>'+at('fir',20,190,1)+at('fir',178,184,1.2)+at('fir',152,184,.7)+snow(196)+at('hs',86,196,1.1),
+ check:()=>bg('kG')+'<path d="M100 0h100v230H100z" fill="url(#kD)"/>'+at('cd',-34,44,1.1)+drops(4,118,10,88)+sun(152,86,20)+'<path d="M0 172l34-34 22 18 34-46 36 42 22-18 52 40v60H0z" fill="#7FA9C6" opacity=".8"/>'+snow()+at('fir',24,196,1)+at('fir',176,196,1)+withUm(98,198,.8),
+ clear:()=>bg('kD')+sun(100,80,28)+far+at('cl',146,48,.6)+'<path d="M36 70q6-6 11 0 5-6 11 0M56 52q5-5 9 0 4-5 9 0" fill="none" stroke="#17395A" stroke-width="2.2" stroke-linecap="round"/>'+snow()+at('fir',24,194,1)+at('fir',178,194,1.15)+who(92,198,.9)+at('um',134,204,.62,118),
+ drizzle:()=>bg('kD')+sun(158,66,18)+far+at('cl',26,42,1.15)+drops(48,120,10,100,'#3A739C',.7)+snow()+at('fir',178,196,1)+withUm(92,198,.85),
+ stood:()=>bg('kG')+at('cd',-34,30,1.2)+at('cd',76,10,1.35)+'<path d="M150 88l-14 24h13l-9 24 27-32h-14l9-16z" fill="#FFD978"/>'+drops(0,112,16,120)+'<path d="M0 180q60-26 110-14t90-6v70H0z" fill="#3A739C"/>'+snow(198)+'<circle cx="92" cy="176" r="64" fill="url(#gl)" opacity=".6"/>'+at('hs',92,200,1.5)+at('fir',26,204,1.1,-8)+at('fir',164,206,1.2,-8),
+ light:()=>bg('kN')+'<path d="M108 74L0 34v66zM108 74l92-34v58z" fill="#FFE9B0" opacity=".45"/>'+at('cd',-40,100,.8)+'<rect y="164" width="200" height="66" fill="url(#sea)"/><path d="M8 184q10-6 20 0t20 0M148 178q10-6 20 0t20 0M18 210q10-6 20 0t20 0" fill="none" stroke="#A9CADF" stroke-width="2.4" stroke-linecap="round"/><path d="M58 200q12-26 50-26t54 30v26H58z" fill="#17395A"/><path d="M95 88h26l9 92H86z" fill="#F4F9FC"/><path d="M110 88h11l9 92h-18z" fill="#C5DAE8"/><path d="M93 106h30l2 20H91zM89 146h38l2 20H87z" fill="#D9705A"/><path d="M110 106h13l2 20h-14zM111 146h16l2 20h-17z" fill="#B95444"/><rect x="90" y="83" width="36" height="6" rx="2" fill="#17395A"/><rect x="98" y="64" width="20" height="19" fill="#FFD978"/><path d="M94 64q14-20 28 0z" fill="#D9705A"/>',
+ lock:()=>'<rect width="200" height="230" fill="#2F6690"/><path d="M22 104a78 78 0 0 1 156 0v126H22z" fill="#3F7FAB"/><path d="M40 106a60 60 0 0 1 54-58v72H40zM106 48a60 60 0 0 1 54 58v14h-54z" fill="#2F6690"/><path d="M40 134h54v74H40zM106 134h54v74h-54z" fill="#2F6690"/><path d="M46 104a54 54 0 0 1 42-49v59H46z" fill="url(#kD)"/><path d="M112 55a54 54 0 0 1 42 49v10h-42z" fill="url(#kD)"/><rect x="88" y="126" width="24" height="56" rx="12" fill="#DE9F2E"/><rect x="88" y="126" width="20" height="56" rx="10" fill="#F6C24F"/><circle cx="98" cy="143" r="6" fill="#F5DDB4"/><path d="M98 156a5 5 0 0 1 3 9l2 9h-10l2-9a5 5 0 0 1 3-9z" fill="#17395A"/><g fill="none" stroke="#D9705A" stroke-width="5" stroke-linecap="round"><circle cx="136" cy="164" r="9"/><path d="M136 173v32M136 196h8M136 204h9"/></g>',
+ dishes:()=>bg('kD')+'<rect y="186" width="200" height="44" fill="#1F4A6D"/><rect y="186" width="200" height="6" fill="#5F97BC"/>'+at('cd',44,28,1)+[0,1,2,3,4,5].map(i=>`<g transform="translate(${64+[0,3,-2,4,-1,5][i]} ${180-i*12})"><path d="M-38-6h76q-4 12-22 12h-32q-18 0-22-12z" fill="${['#F4F9FC','#8DB4CF','#F6C24F'][i%3]}"/><path d="M10-6h28q-4 12-22 12h-8q6-5 2-12z" fill="#17395A" opacity=".14"/></g>`).join('')+'<path d="M118 142h48q4 44-10 44h-28q-14 0-10-44z" fill="#D9705A"/><path d="M146 142h20q4 44-10 44h-12q8-20 2-44z" fill="#B95444"/><path d="M118 152q-16-2-20-18" fill="none" stroke="#D9705A" stroke-width="7" stroke-linecap="round"/><path d="M166 150q18 0 14 14t-16 12" fill="none" stroke="#B95444" stroke-width="5"/><path d="M116 142q26-22 52 0z" fill="#D9705A"/><circle cx="142" cy="128" r="5" fill="#F6C24F"/>',
+ talk:()=>bg('kD')+far+snow()+'<path d="M36 40h74q14 0 14 14v26q0 14-14 14H66l-16 16 2-16H36q-14 0-14-14V54q0-14 14-14z" fill="#FCFAF7"/><path d="M114 86h42q13 0 13 13v17q0 13-13 13h-4l3 14-16-14h-25q-13 0-13-13V99q0-13 13-13z" fill="#D9705A"/><g fill="#1F4A6D"><circle cx="54" cy="67" r="5"/><circle cx="73" cy="67" r="5"/><circle cx="92" cy="67" r="5"/></g><path d="M128 101q0-7 7-7t7 6-7 9v3M135 119v.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'+who(62,202,.8)+at('fir',176,200,.9),
+ spin:()=>bg('kG')+'<path d="M100 92a8 8 0 1 1 10-9c2 13-12 21-24 18-18-4-24-22-17-37 9-19 33-25 51-15 23 12 28 41 14 61-15 23-49 28-71 13" fill="none" stroke="#F4F9FC" stroke-width="6" stroke-linecap="round" opacity=".9"/>'+at('cd',-26,92,.6)+at('cd',146,34,.6)+snow()+who(100,200,.95)
+};
+const pic=(k,c='')=>`<svg class="pic ${c}" viewBox="-7 -7 214 244" aria-hidden="true"><path d="M-5 100a105 105 0 0 1 210 0v135H-5z" fill="none" stroke="var(--blue)" stroke-width="1.6"/><g clip-path="url(#arch)">${PIC[k]()}</g></svg>`;
+const dial=()=>{const n=$('needle');if(n)n.style.transform=`rotate(${-120+F.bel*2.4}deg)`};
 function sky(){
   const n=checked().length,late=open().filter(f=>f.due<=iso()).length;
   [...$('clouds').children].forEach((g,i)=>{const gone=CL.length-1-i<n;g.style.opacity=gone?0:.95;g.style.transform=gone?'translateX(60px)':''});
   $('say').textContent=n>=5?'Ладно. Сегодня без урагана. Наверное.':late?'Ну что, сверяем? Я волнуюсь.':n?'В этот раз точно ураган. Почти точно.':S.fs.length?'Прогноз принят. Готовьте зонт!':'Завтра ураган. Источник: мне так кажется.';
-  $('mouth').setAttribute('d',n>=5?'M64 82q9 8 18 0':n?'M64 84h18':'M64 86q9-9 18 0');
+  $('mouth').setAttribute('d',n>=5?'M64 88q9 8 18 0':n?'M64 90h18':'M64 92q9-9 18 0');
 }
 function home(){
   $('home').hidden=$('sky').hidden=false;$('flow').hidden=true;sky();
   const o=open(),c=checked(),d=S.done.length,today=S.done[d-1]===iso();
   let h='';
-  if(!S.fs.length)h+=`<div class="card"><h2>как это работает</h2><p>Привет, я Настя, КПТ-психолог. Тревога похожа на ведущую прогноза погоды, которая каждый день обещает ураган. Говорит уверенно, вот мы и верим.</p><p>Давайте неделю её проверять. Запишите, что она обещает. Потом вернитесь и отметьте, что было на самом деле. За каждую сверку с неба уходит одно облако, даже если прогноз сбылся.</p></div>`;
+  if(!S.fs.length)h+=`<div class="card"><h2>как это работает</h2>${pic('tv','side')}<p>Привет, я Настя, КПТ-психолог. Тревога похожа на ведущую прогноза погоды, которая каждый день обещает ураган. Говорит уверенно, вот мы и верим.</p><p>Давайте неделю её проверять. Запишите, что она обещает. Потом вернитесь и отметьте, что было на самом деле. За каждую сверку с неба уходит одно облако, даже если прогноз сбылся.</p></div>`;
   else h+=`<div class="card"><h2>${o.length?'ждут сверки':'всё сверено'}</h2>${o.length?o.map(f=>`<div class="it"><div><p>${esc(f.text)}</p><span class="muted">${f.due<=iso()?'пора сверить':'сверить '+human(f.due)}</span></div><button class="${f.due<=iso()?'':'alt'}" data-a="chk" data-id="${f.id}">Сверить</button></div>`).join(''):'<p>Новых прогнозов пока нет. Появится тревожная мысль — записывайте.</p>'}</div>`;
-  h+=`<div class="card pale"><h2>задание дня</h2>`;
+  h+=`<div class="card pale"><h2>задание дня</h2>${S.habit<0?'':pic(['lock','dishes','talk','spin'][S.habit],'side')}`;
   if(S.habit<0)h+=`<p>Что вы чаще делаете, когда тревожно? Под это подберу задания на неделю.</p><div class="opts">${HAB.map((x,i)=>`<button class="opt" data-a="hab" data-i="${i}">${x}</button>`).join('')}</div>`;
   else{
-    h+=`<div class="days" role="img" aria-label="Сделано заданий: ${d} из 7">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<d?'on':''}"></i>`).join('')}</div>`;
+    h+=`<div class="days" style="clear:none" role="img" aria-label="Сделано заданий: ${d} из 7">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<d?'on':''}"></i>`).join('')}</div>`;
     h+=today&&d<7?`<p>На сегодня готово. Следующее задание будет завтра.</p>`:d>=7?`<p>Все семь заданий позади. Загляните в счёт, а потом можно выбрать другую привычку и пройти ещё неделю.</p>`:`<p>${TASK[S.habit][d]}</p><p class="muted">Пропустили день — ничего страшного, задание подождёт.</p><div class="row"><button data-a="task">Сделано</button></div>`;
     h+=`<button class="link" data-a="rehab">Выбрать другую привычку</button>`;
   }
@@ -204,16 +257,12 @@ function scoreHTML(c){
   ${v.n>2||S.done.length>6?`<p style="margin-top:18px" class="muted">Если захочется разобрать свои прогнозы вместе, <a style="color:var(--blue)" href="https://t.me/${TG}" target="_blank" rel="noopener">напишите мне в Telegram</a>.</p>`:''}</div>`;
 }
 function draw(c){
-  const paint=()=>{const im=$('pic');if(!im)return;const v=verdict(c),k=document.createElement('canvas'),x=k.getContext('2d');k.width=1080;k.height=1080;
-    const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#2F6690');g.addColorStop(1,'#7FB2D3');x.fillStyle=g;x.fillRect(0,0,1080,1080);
-    x.fillStyle='rgba(246,198,91,.25)';x.beginPath();x.arc(850,250,170,0,7);x.fill();x.fillStyle='#F6C65B';x.beginPath();x.arc(850,250,115,0,7);x.fill();
-    const cloud=new Path2D('M22 60a22 22 0 0 1 4-43 33 33 0 0 1 62-4 25 25 0 0 1 32 22 14 14 0 0 1-3 25z');
-    [[640,270,2.2],[880,330,1.6],[560,130,1.5],[900,90,1.5],[420,300,1.3]].slice(0,Math.max(0,5-v.n)).forEach(q=>{x.save();x.translate(q[0],q[1]);x.scale(q[2],q[2]);x.fillStyle='#C3D6E4';x.fill(cloud);x.restore()});
-    x.fillStyle='#E6EFF6';x.beginPath();x.moveTo(0,930);x.quadraticCurveTo(300,840,600,910);x.quadraticCurveTo(850,960,1080,880);x.lineTo(1080,1080);x.lineTo(0,1080);x.fill();
-    const SF='"Cormorant Garamond",Georgia,serif';x.fillStyle='#fff';x.font='500 52px '+SF;x.fillText('Прогноз тревоги',72,120);
-    x.font='500 100px '+SF;let y=490;for(const t of [v.a,v.b]){let l='';for(const w of t.split(' ')){const q=l?l+' '+w:w;if(x.measureText(q).width>936&&l){x.fillText(l,72,y);y+=100;l=w}else l=q}x.fillText(l,72,y);y+=116}
-    x.fillStyle='#2F6690';x.font='500 36px '+SF;x.fillText('психолог-консультант · Анастасия Попова',72,1020);
-    im.src=k.toDataURL('image/png')};
+  const paint=()=>{const im=$('pic');if(!im)return;const v=verdict(c),k=document.createElement('canvas'),x=k.getContext('2d'),art=new Image();k.width=1080;k.height=1080;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 400 400">${$('defs').innerHTML}<rect width="400" height="400" fill="url(#kH)"/><circle cx="318" cy="80" r="100" fill="url(#gl)"/><circle cx="318" cy="80" r="36" fill="#FFD978"/>${[[240,46,.9],[304,30,.85],[196,20,.6],[346,72,.45],[190,62,.42]].slice(0,Math.max(0,5-v.n)).map((q,i)=>at(i%2?'cl':'cd',...q)).join('')}<path d="M0 300l44-34 40 26 54-46 58 48 40-22 62 38 60-46 42 34v110H0z" fill="#7FA9C6"/><path d="M0 322q90-26 190-8t210-10v100H0z" fill="#A9CADF"/>${at('fir',26,332,1)}${at('fir',58,326,.7)}${at('fir',374,330,1.1)}<path d="M0 352q110-32 214-14t186-10v80H0z" fill="url(#sn)"/>${v.y===v.n?withUm(306,346,.85):who(306,346,.85)}</svg>`;
+    art.onload=()=>{x.drawImage(art,0,0,1080,1080);const SF='"Cormorant Garamond",Georgia,serif';x.fillStyle='#fff';x.shadowColor='rgba(23,57,90,.55)';x.shadowBlur=18;x.font='500 52px '+SF;x.fillText('Прогноз тревоги',72,120);
+    x.font='600 92px '+SF;let y=392;for(const t of [v.a,v.b]){let l='';for(const w of t.split(' ')){const q=l?l+' '+w:w;if(x.measureText(q).width>900&&l){x.fillText(l,72,y);y+=92;l=w}else l=q}x.fillText(l,72,y);y+=104}
+    x.shadowBlur=0;x.shadowColor='transparent';x.fillStyle='#1F4A6D';x.font='600 36px '+SF;x.fillText('психолог-консультант · Анастасия Попова',72,1020);im.src=k.toDataURL('image/png')};
+    art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
   paint();try{document.fonts.ready.then(paint)}catch(e){}
 }
 
@@ -223,26 +272,26 @@ const range=(f,max,step,u,a,b)=>`<div class="val" id="v-${f}">${F[f]}${u}</div><
 const has=f=>()=>!!(F[f]||'').trim(),any=f=>()=>F[f]>=0;
 const FLOW={
 sos:[
- ()=>({q:'Вы здесь. Давайте потихоньку',b:`<p>Насколько сильно накрыло?</p>${range('b0',10,1,'','спокойно','сильнее некуда')}<p class="muted" style="margin-top:18px">Если болит в груди, не получается дышать, теряете сознание или такое с вами впервые, звоните 112. Пусть врач посмотрит.</p>`}),
+ ()=>({p:'storm',q:'Вы здесь. Давайте потихоньку',b:`<p>Насколько сильно накрыло?</p>${range('b0',10,1,'','спокойно','сильнее некуда')}<p class="muted" style="margin-top:18px">Если болит в груди, не получается дышать, теряете сознание или такое с вами впервые, звоните 112. Пусть врач посмотрит.</p>`}),
  ()=>({q:'Где тревога в теле?',b:`<p>Можно отметить несколько. Прогонять ничего не нужно, только заметить.</p>${opts('body',BODY,1)}`}),
  ()=>({q:'Минута без спешки',b:`<div class="air" id="air"><i></i><span id="airt">вдох</span></div><p style="text-align:center">Вдыхайте обычно, выдыхайте чуть дольше. Если так неудобно, дышите как дышится и просто смотрите на круг.</p><p class="muted" style="text-align:center" id="left">Ещё 60 секунд</p>`,n:'Дальше',on:breathe}),
- ()=>({q:'Что сейчас обещает тревога?',b:`<p>Запишите её словами, как есть.</p>${area('text','Например: не справлюсь, и все это увидят')}<p class="muted" style="margin-top:12px">Это прогноз. Сбудется он или нет, пока никто не знает.</p>`,n:has('text')()?'Дальше':'Пропустить',skip:1}),
- ()=>({q:'Одно маленькое действие',b:`<p>Тревога может пойти с вами, ждать её ухода не нужно. Что сделаете прямо сейчас?</p>${opts('act',ACT)}`,ok:any('act')}),
- ()=>({q:'Как вы сейчас?',b:`${range('b1',10,1,'','спокойно','сильнее некуда')}`}),
- ()=>({q:F.b1<F.b0?'Стало чуть тише':'Пока не отпустило',b:`<p>${F.b1<F.b0?`Было ${F.b0}, стало ${F.b1}. Тревога поднялась и пошла на спад.`:'Так бывает. Тревоге нужно время, она редко уходит за три минуты. Это не значит, что вы что-то сделали не так.'}</p><p><b>Ваш следующий шаг:</b> ${ACT[F.act].toLowerCase()}.</p>${(F.text||'').trim()?'<p>А мысль можно записать как прогноз и потом сверить.</p><div class="row"><button class="alt" data-a="tofc">Записать как прогноз</button></div>':''}${F.b1>=8?'<p style="margin-top:16px">Если совсем тяжело, не оставайтесь в одиночку. Позвоните близкому человеку.</p><button class="link" data-a="help">Куда ещё можно позвонить</button>':''}`,n:'На главную'})
+ ()=>({p:'window',q:'Что сейчас обещает тревога?',b:`<p>Запишите её словами, как есть.</p>${area('text','Например: не справлюсь, и все это увидят')}<p class="muted" style="margin-top:12px">Это прогноз. Сбудется он или нет, пока никто не знает.</p>`,n:has('text')()?'Дальше':'Пропустить',skip:1}),
+ ()=>({p:'path',keep:'low',q:'Одно маленькое действие',b:`<p>Тревога может пойти с вами, ждать её ухода не нужно. Что сделаете прямо сейчас?</p>${opts('act',ACT)}`,ok:any('act')}),
+ ()=>({p:'drizzle',q:'Как вы сейчас?',b:`${range('b1',10,1,'','спокойно','сильнее некуда')}`}),
+ ()=>({p:F.b1<F.b0?'pass':'storm',q:F.b1<F.b0?'Стало чуть тише':'Пока не отпустило',b:`<p>${F.b1<F.b0?`Было ${F.b0}, стало ${F.b1}. Тревога поднялась и пошла на спад.`:'Так бывает. Тревоге нужно время, она редко уходит за три минуты. Это не значит, что вы что-то сделали не так.'}</p><p><b>Ваш следующий шаг:</b> ${ACT[F.act].toLowerCase()}.</p>${(F.text||'').trim()?'<p>А мысль можно записать как прогноз и потом сверить.</p><div class="row"><button class="alt" data-a="tofc">Записать как прогноз</button></div>':''}${F.b1>=8?'<p style="margin-top:16px">Если совсем тяжело, не оставайтесь в одиночку. Позвоните близкому человеку.</p><button class="link" data-a="help">Куда ещё можно позвонить</button>':''}`,n:'На главную'})
 ],
 fc:[
- ()=>({q:'Что обещает тревога?',b:`<p>Напишите так, чтобы потом можно было проверить. Не «всё будет плохо», а «опоздаю, и на меня накричат».</p>${area('text','Тревога говорит, что…')}`,ok:has('text')}),
- ()=>({q:'Насколько вы ей верите?',b:`${range('bel',100,5,'%','ни капли','полностью')}`}),
- ()=>({q:'Когда станет ясно?',b:`<p>В этот день вернитесь сюда и сверьте.</p>${opts('when',['Сегодня','Завтра','Через три дня','Через неделю','Выбрать дату'])}${F.when===4?`<input type="date" id="t-date" data-t="date" min="${iso()}" value="${esc(F.date)}" aria-label="Дата сверки">`:''}`,ok:()=>F.when>=0&&(F.when<4||!!F.date),n:'Записать прогноз'})
+ ()=>({p:'tv',q:'Что обещает тревога?',b:`<p>Напишите так, чтобы потом можно было проверить. Не «всё будет плохо», а «опоздаю, и на меня накричат».</p>${area('text','Тревога говорит, что…')}`,ok:has('text')}),
+ ()=>({p:'dial',keep:'keep',q:'Насколько вы ей верите?',b:`${range('bel',100,5,'%','ни капли','полностью')}`}),
+ ()=>({p:'moon',q:'Когда станет ясно?',b:`<p>В этот день вернитесь сюда и сверьте.</p>${opts('when',['Сегодня','Завтра','Через три дня','Через неделю','Выбрать дату'])}${F.when===4?`<input type="date" id="t-date" data-t="date" min="${iso()}" value="${esc(F.date)}" aria-label="Дата сверки">`:''}`,ok:()=>F.when>=0&&(F.when<4||!!F.date),n:'Записать прогноз'})
 ],
 chk:[
- ()=>({q:'Сверяем погоду',b:`<div class="card pale"><span class="muted">Тревога обещала</span><p style="margin:4px 0 0;overflow-wrap:anywhere"><b>${esc(cur().text)}</b></p></div>${opts('res',RES)}`,ok:any('res')}),
- ()=>({q:'Что было на самом деле?',b:`<p>Одной-двумя фразами, только факты.</p>${area('fact','На самом деле…')}${F.res>0?`<label for="t-cope">Что помогло вам справиться?</label>${area('cope','Мне помогло…')}`:''}`,skip:1,n:'Дальше'}),
- ()=>({q:'Вы подстраховывались?',b:`<p>Например, проверяли по десять раз, готовились до ночи или обошли ситуацию стороной.</p>${opts('safe',SAFE)}`,ok:any('safe'),n:'Готово'}),
- ()=>({q:['Ураган не пришёл','Прошёл дождик','Ураган был, и вы его пережили'][F.res],b:`<p>${['Запомните этот день. Тревога говорила очень уверенно, а вышло иначе.','Что-то сбылось, что-то нет. Сравните: было ли так же страшно, как обещала тревога?','Иногда тревога угадывает. Мне жаль, что так вышло. Посмотрите ещё раз, что помогло вам справиться: это пригодится.'][F.res]}</p>${F.safe===2&&F.res===0?'<p>Тревога, скорее всего, скажет: «Это потому, что мы подстраховались». Проверьте её. В следующий раз подстрахуйтесь чуть меньше.</p>':''}<p>С неба ушло ещё одно облако.</p>`,n:'Посмотреть на небо'})
+ ()=>({p:'check',q:'Сверяем погоду',b:`<div class="card pale"><span class="muted">Тревога обещала</span><p style="margin:4px 0 0;overflow-wrap:anywhere"><b>${esc(cur().text)}</b></p></div>${opts('res',RES)}`,ok:any('res')}),
+ ()=>({p:'window',q:'Что было на самом деле?',b:`<p>Одной-двумя фразами, только факты.</p>${area('fact','На самом деле…')}${F.res>0?`<label for="t-cope">Что помогло вам справиться?</label>${area('cope','Мне помогло…')}`:''}`,skip:1,n:'Дальше'}),
+ ()=>({p:'pass',q:'Вы подстраховывались?',b:`<p>Например, проверяли по десять раз, готовились до ночи или обошли ситуацию стороной.</p>${opts('safe',SAFE)}`,ok:any('safe'),n:'Готово'}),
+ ()=>({p:['clear','drizzle','stood'][F.res],keep:'keep',q:['Ураган не пришёл','Прошёл дождик','Ураган был, и вы его пережили'][F.res],b:`<p>${['Запомните этот день. Тревога говорила очень уверенно, а вышло иначе.','Что-то сбылось, что-то нет. Сравните: было ли так же страшно, как обещала тревога?','Иногда тревога угадывает. Мне жаль, что так вышло. Посмотрите ещё раз, что помогло вам справиться: это пригодится.'][F.res]}</p>${F.safe===2&&F.res===0?'<p>Тревога, скорее всего, скажет: «Это потому, что мы подстраховались». Проверьте её. В следующий раз подстрахуйтесь чуть меньше.</p>':''}<p>С неба ушло ещё одно облако.</p>`,n:'Посмотреть на небо'})
 ],
-help:[()=>({q:'Когда нужна помощь быстрее',b:`<p>Эта игра помогает замечать тревогу, но врача и живого человека рядом она не заменит.</p><p><b>Звоните 112</b>, если есть угроза жизни, сильная боль в груди, не получается дышать или есть мысли причинить себе вред.</p><p><b>Поговорить с психологом по телефону</b> можно круглосуточно и анонимно: <a style="color:var(--blue);white-space:nowrap" href="tel:+74959895050">8 (495) 989-50-50</a>, горячая линия МЧС России. Помощь бесплатная, но междугородний звонок оплачивается по вашему тарифу. Если вы в другой стране, поищите местную линию поддержки.</p><p><b>Загляните к врачу</b>, если тревога держится неделями, мешает спать, есть и работать.</p>`,n:'Понятно'})]
+help:[()=>({p:'light',q:'Когда нужна помощь быстрее',b:`<p>Эта игра помогает замечать тревогу, но врача и живого человека рядом она не заменит.</p><p><b>Звоните 112</b>, если есть угроза жизни, сильная боль в груди, не получается дышать или есть мысли причинить себе вред.</p><p><b>Поговорить с психологом по телефону</b> можно круглосуточно и анонимно: <a style="color:var(--blue);white-space:nowrap" href="tel:+74959895050">8 (495) 989-50-50</a>, горячая линия МЧС России. Помощь бесплатная, но междугородний звонок оплачивается по вашему тарифу. Если вы в другой стране, поищите местную линию поддержки.</p><p><b>Загляните к врачу</b>, если тревога держится неделями, мешает спать, есть и работать.</p>`,n:'Понятно'})]
 };
 const cur=()=>S.fs.find(f=>f.id===F.id)||{};
 function start(k,x={}){F={k,s:0,at:Date.now(),b0:5,b1:5,bel:70,...x};flow()}
@@ -252,9 +301,9 @@ function flow(){
   const L=FLOW[F.k],st=L[F.s](),w=$('flow').firstElementChild;
   $('home').hidden=$('sky').hidden=true;$('flow').hidden=false;
   const end=F.s===L.length-1&&F.k!=='fc';
-  w.innerHTML=`<div class="hd">${end?'<span></span>':`<button class="link" data-a="back">Назад</button>`}<button class="link" data-a="quit">Закрыть</button></div><div class="bar"><i style="width:${(F.s+1)/L.length*100}%"></i></div><div class="body"><h2 tabindex="-1" style="outline:0">${st.q}</h2>${st.b}</div><button class="go" data-a="next">${st.n||'Дальше'}</button>`;
+  w.innerHTML=`<div class="hd">${end?'<span></span>':`<button class="link" data-a="back">Назад</button>`}<button class="link" data-a="quit">Закрыть</button></div><div class="bar"><i style="width:${(F.s+1)/L.length*100}%"></i></div><div class="body">${st.p?pic(st.p,st.keep||''):''}<h2 tabindex="-1" style="outline:0">${st.q}</h2>${st.b}</div><button class="go" data-a="next">${st.n||'Дальше'}</button>`;
   valid();window.scrollTo(0,0);w.querySelector('h2').focus({preventScroll:true});
-  if(st.on)st.on();
+  if(st.on)st.on();if(st.p==='dial')dial();
 }
 function valid(){const st=FLOW[F.k][F.s](),b=document.querySelector('#flow .go');b.disabled=!!st.ok&&!st.ok();if(st.n)b.textContent=st.n}
 function quit(){clearInterval(tick);F=null;S.draft=null;save();home();window.scrollTo(0,0)}
@@ -292,7 +341,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const d=e.target.dataset;
   if(d.t){F[d.t]=e.target.value;save();valid()}
-  if(d.r){F[d.r]=+e.target.value;$('v-'+d.r).textContent=F[d.r]+d.u;save()}});
+  if(d.r){F[d.r]=+e.target.value;$('v-'+d.r).textContent=F[d.r]+d.u;dial();save()}});
 F?flow():home();
 }
 </script>
