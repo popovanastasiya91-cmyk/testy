@@ -250,7 +250,7 @@ const range=(f,max,step,u,a,b)=>`<div class="val" id="v-${f}">${F[f]}${u}</div><
 const has=f=>()=>!!(F[f]||'').trim(),any=f=>()=>F[f]>=0;
 const any1=()=>S.fs.length||S.done.length||S.sos.length;
 const DM='<p class="muted" id="dmsg" style="margin-top:8px" hidden>Выберите сегодняшний день или позже.</p>';
-const remind=()=>`<div class="row"><button class="alt" data-a="ics">Календарь телефона</button><button class="alt" data-a="gcal">Google Календарь</button></div><p class="muted" style="margin-top:12px">В событии будет ссылка с этим прогнозом. По ней он откроется, даже если браузер потеряет записи.</p><p class="muted">Если календарь не открылся, откройте игру в Safari или Chrome.</p>`;
+const remind=()=>`<div class="row"><button class="alt" data-a="ics">Календарь телефона</button><button class="alt" data-a="gcal">Google Календарь</button></div><p class="muted" style="margin-top:12px">В событии будет ссылка с этим прогнозом. По ней он откроется, даже если браузер потеряет записи.</p><p class="muted">Если календарь не открылся, попробуйте Google Календарь. Или откройте игру в Safari или Chrome и запишите прогноз там: записи между браузерами не переносятся.</p>`;
 const FLOW={
 sos:[
  ()=>({p:'storm',q:'Вы здесь. Давайте потихоньку',b:`<p>Насколько сильно накрыло?</p>${range('b0',10,1,'','спокойно','сильнее некуда')}<p class="muted" style="margin-top:18px">Если болит в груди, не получается дышать, теряете сознание или такое с вами впервые, звоните 112. Пусть врач посмотрит.</p>`}),
