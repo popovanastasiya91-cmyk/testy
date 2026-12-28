@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Анкета для родителей перед первой встречей</title>
-<meta name="description" content="15 коротких вопросов о подростке и семье. Займёт около 5 минут.">
+<meta name="description" content="15 вопросов о подростке и семье. Займёт около 10 минут.">
 <meta property="og:title" content="Анкета для родителей перед первой встречей">
-<meta property="og:description" content="15 коротких вопросов о подростке и семье. Займёт около 5 минут.">
+<meta property="og:description" content="15 вопросов о подростке и семье. Займёт около 10 минут.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
@@ -101,7 +101,8 @@ html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
 
 #mot .ask{margin-top:14px}
 #mot .ask label{display:block;font-weight:400;color:var(--dark);margin:0 0 6px;font-size:16px}
-#mot .ask textarea{min-height:76px}
+#mot .ask textarea{min-height:88px}#mot .ask textarea.open{min-height:170px}#mot textarea::placeholder{color:var(--soft);opacity:1}
+@media(max-width:700px){#mot #s-q .card:has(.opt:nth-child(6)) .opts{grid-template-columns:1fr 1fr;column-gap:12px;grid-auto-rows:minmax(46px,auto)}#mot #s-q .card:has(.opt:nth-child(6)) .opt{font-size:17px}}
 #mot .warn{background:var(--bluebg);border-radius:24px;padding:14px 18px;margin-top:14px;color:var(--dark);font-size:16px}
 #mot .warn a{color:var(--deep);font-weight:500}
 #mot .ans{border-bottom:1px solid var(--blue);padding:11px 0;display:block;width:100%;text-align:left;background:transparent;color:var(--dark);border-radius:0;font-weight:300}
@@ -119,10 +120,10 @@ html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
     <span class="tag">анкета для родителей подростка</span>
     <h1>Перед первой встречей</h1>
     <p>Здравствуйте! Ответьте, пожалуйста, на несколько вопросов, и на встрече мы сразу перейдём к главному.</p>
-    <div class="facts"><span>15 вопросов</span><span>около 5 минут</span></div>
+    <div class="facts"><span>15 вопросов</span><span>около 10 минут</span></div>
   </div>
   <div class="card">
-    <p>Отвечайте по своим наблюдениям, ребёнка специально расспрашивать не нужно. Любой вопрос можно пропустить.</p>
+    <p>Отвечайте по своим наблюдениям, ребёнка специально расспрашивать не нужно. Можно писать коротко, своими словами. Любой вопрос можно пропустить.</p>
     <label class="f" for="nm">Как к вам обращаться</label>
     <input type="text" id="nm" maxlength="40" autocomplete="given-name" placeholder="Имя">
     <label class="agree"><input type="checkbox" id="ok"><span>Даю согласие: мои ответы получит в Telegram психолог Анастасия Попова</span></label>
@@ -148,27 +149,28 @@ html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
 <script>
 {
 const TG='chum_moood';
-const F='Семья',Z='Здоровье',I='Интересы и общение',S='Школа',B='Безопасность. Это я спрашиваю у всех родителей подростков';
+const F='Семья',D='День ребёнка',S='Школа',H='Отношения дома',Y='Новогодние каникулы';
 const NO='Нет',DK='Не знаю';
-// t — вопрос, k — коротко для сообщения, o — варианты; вариант ['текст','подпись окошка'] открывает окошко для пояснения
+// t — вопрос, k — коротко для сообщения, h — подсказка в окошке
+// o — варианты (['текст','подпись окошка'] открывает окошко); w — окошко есть всегда; без o вопрос открытый
 const Q=[
- {p:F,t:'Кто живёт дома вместе с ребёнком?',k:'Дома живут',multi:1,o:['Мама','Папа','Отчим или мачеха','Братья, сёстры','Бабушка, дедушка',['Кто-то ещё','Кто?']]},
- {p:F,t:'Были ли в семье за последние два года большие перемены: переезд, развод, болезнь, потеря, смена школы?',k:'Перемены',o:[NO,['Да','Что изменилось и когда?']]},
- {p:F,t:'Согласны ли взрослые дома между собой, что ребёнку можно, а что нельзя?',k:'Согласие в правилах',o:['Да',['Не всегда','О чём спорите чаще всего?'],['Нет','О чём спорите чаще всего?'],'Решаю в одиночку']},
- {p:Z,t:'Обращались ли вы раньше с ребёнком к психологу, неврологу или психиатру?',k:'Специалисты',o:[NO,['Да','К кому, когда и что сказали?']]},
- {p:Z,t:'Есть ли у ребёнка хронические болезни, были ли травмы головы, принимает ли он постоянно лекарства?',k:'Болезни, лекарства',o:[NO,['Да','Что именно?'],DK]},
- {p:Z,t:'Ложится ли ребёнок в будни обычно после полуночи?',k:'Ложится после 00:00',o:[NO,'Иногда','Да, почти всегда',DK]},
- {p:I,t:'Сколько часов в будний день ребёнок проводит в играх и соцсетях?',k:'Игры, соцсети',o:['До 2 часов',['2–4 часа','А в выходные?'],['4–6 часов','А в выходные?'],['Больше 6 часов','А в выходные?'],DK]},
- {p:I,t:'Встречается ли ребёнок с друзьями вживую?',k:'Друзья вживую',o:['Да, часто','Редко',NO,DK]},
- {p:I,t:'Бросил ли ребёнок за последний год то, что раньше любил?',k:'Бросил любимое',o:[NO,['Да','Что именно?'],DK]},
- {p:S,t:'Есть ли у ребёнка двойки?',k:'Двойки',o:[NO,['По одному-двум предметам','По каким и с какого времени?'],['По трём и больше','По каким и с какого времени?'],DK]},
- {p:S,t:'Пропускает ли ребёнок уроки без уважительной причины?',k:'Прогулы',o:[NO,'Иногда','Часто',DK]},
- {p:S,t:'Были ли у ребёнка в школе серьёзные конфликты или травля?',k:'Травля, конфликты',o:[NO,['Да','Что произошло и когда?'],DK]},
- {p:B,t:'Доходит ли дома до толчков, ударов или порчи вещей, с чьей-либо стороны?',k:'Удары, порча вещей',risk:['Да'],o:[NO,['Да','Что происходит и с чьей стороны?']]},
- {p:B,t:'Замечали ли вы, что ребёнок курит, парит, употребляет алкоголь или что-то ещё?',k:'Курение, алкоголь',o:[NO,['Да','Что именно?'],['Есть подозрения','Что вас насторожило?']]},
- {p:B,t:'Говорил ли ребёнок, что не хочет жить, или причинял себе вред?',k:'Не хочет жить, вред себе',risk:['Да, в последний месяц','Да, раньше'],o:[NO,['Да, в последний месяц','Что было и когда?'],['Да, раньше','Что было и когда?'],DK]}
+ {p:F,t:'Кто живёт дома вместе с ребёнком?',k:'Дома живут',multi:1,o:['Мама','Папа','Отчим или мачеха','Старший брат','Младший брат','Старшая сестра','Младшая сестра','Бабушка','Дедушка'],w:'Сколько лет братьям и сёстрам? Живёт ли с вами кто-то ещё?',h:'Например: брату 8 лет, сестре 19'},
+ {p:F,t:'Какие перемены были в семье за последние два года?',k:'Перемены за 2 года',h:'Например: переезд, развод, болезнь, потеря, смена школы или работы, рождение ребёнка. Что и когда?'},
+ {p:F,t:'Согласны ли взрослые дома между собой, что ребёнку можно, а что нельзя?',k:'Согласие взрослых',o:['Да, почти во всём',['Согласны не во всём','В чём не согласны? Приведите пример'],['Чаще не согласны','В чём не согласны? Приведите пример'],'Решаю в одиночку'],h:'Например: я прошу выключать игру в десять, а папа разрешает доиграть'},
+ {p:F,t:'Обращались ли вы раньше с ребёнком к психологу, неврологу или психиатру?',k:'Специалисты',o:[NO,['Да','К кому, когда и что сказали?']]},
+ {p:D,t:'Как обычно проходит будний день ребёнка?',k:'Будний день',h:'Во сколько встаёт, когда приходит из школы, чем занят вечером, во сколько ложится'},
+ {p:D,t:'Сколько часов в будний день ребёнок проводит в играх и соцсетях?',k:'Игры, соцсети',o:['До 2 часов',['2–4 часа','А в выходные?'],['4–6 часов','А в выходные?'],['Больше 6 часов','А в выходные?'],DK]},
+ {p:D,t:'Встречается ли ребёнок с друзьями вживую?',k:'Друзья вживую',o:['Да, часто','Редко',NO,DK]},
+ {p:D,t:'Бросил ли ребёнок за последний год то, что раньше любил?',k:'Бросил любимое',o:[NO,['Да','Что именно?'],DK]},
+ {p:S,t:'По каким предметам двойки и с какого времени? Они начались по всем предметам сразу или по отдельным?',k:'Двойки',h:'Например: с сентября, сначала алгебра, потом физика'},
+ {p:S,t:'Как складываются отношения ребёнка с одноклассниками и учителями? Какие были конфликты?',k:'Отношения в школе',h:'С кем ладит, с кем нет, что произошло'},
+ {p:H,t:'Если ребёнок грубит, как это проявляется?',k:'Грубость',multi:1,o:['Резкий тон','Мат','Оскорбления','Хлопает дверью','Молчит, не отвечает','Не грубит'],w:'Вспомните последний случай: что сказал ребёнок, что ответили вы?'},
+ {p:H,t:'Какие наказания есть у вас дома и за что?',k:'Наказания',h:'Например: забираем телефон за двойку на день. Как ребёнок на это реагирует?'},
+ {p:Y,t:'Какие у вас планы и распорядок на новогодние каникулы?',k:'Планы на каникулы',h:'Кто будет дома, куда собираетесь, чем займётся ребёнок'},
+ {p:Y,t:'Из-за чего на каникулах могут возникнуть ссоры?',k:'Возможные ссоры',h:'Например: игры ночью, уроки, поездка к родным, помощь по дому'},
+ {p:Y,t:'Что вам удаётся делать вместе без ссор?',k:'Вместе без ссор',h:'Например: смотреть фильмы, гулять, готовить, ходить в музей. Когда это было в последний раз?'}
 ];
-const N=Q.length,LAST=N-1,MAX=120;
+const N=Q.length,LAST=N-1,MAX=400;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -176,19 +178,19 @@ const today=()=>{const d=new Date();return d.getDate()+' '+MES[d.getMonth()]+' '
 const lab=o=>Array.isArray(o)?o[0]:o;
 // a — выбранные варианты по вопросам, n — пояснения
 let st={name:'',a:Q.map(()=>[]),n:Q.map(()=>''),i:0,edit:false};
-const URGENT='<div class="warn">Если опасность есть прямо сейчас, не оставляйте ребёнка одного и звоните <a href="tel:112">112</a>. Не ждите ни встречи, ни моего ответа.</div>';
-
+const save=()=>{try{sessionStorage.setItem('anketa',JSON.stringify(st))}catch(e){}};
 function show(id){for(const s of document.querySelectorAll('#mot section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0)}
-const ask=i=>{for(const k of st.a[i]){const o=Q[i].o[k];if(Array.isArray(o))return o[1]}return ''};
-const isRisk=i=>!!Q[i].risk&&st.a[i].some(k=>Q[i].risk.includes(lab(Q[i].o[k])));
+const ask=i=>{const q=Q[i];if(!q.o)return 'Ваш ответ';if(q.w)return q.w;for(const k of st.a[i]){const o=q.o[k];if(Array.isArray(o))return o[1]}return ''};
 const note=i=>ask(i)?st.n[i].trim().replace(/\s+/g,' '):'';
-function answer(i){const v=st.a[i].map(k=>lab(Q[i].o[k])).join(', ');return v?v+(note(i)?' — '+(ask(i)==='А в выходные?'?'в выходные: ':'')+note(i):''):'пропущено'}
+const filled=i=>st.a[i].length>0||!!note(i);
+function answer(i){const v=st.a[i].map(k=>lab(Q[i].o[k])).join(', '),n=note(i),m=n&&ask(i)==='А в выходные?'?'в выходные: '+n:n;return [v,m].filter(Boolean).join(' — ')||'пропущено'}
 
+function label(){$('q-next').textContent=st.edit?'Готово':filled(st.i)?'Дальше':'Пропустить'}
 function more(){
-  const i=st.i,q=ask(i);
-  $('q-more').innerHTML=(q?`<div class="ask"><label for="q-note">${q} <span class="muted">(можно коротко)</span></label><textarea id="q-note" maxlength="${MAX}">${esc(st.n[i])}</textarea></div>`:'')+(isRisk(i)?URGENT:'');
-  if(q)$('q-note').oninput=e=>{st.n[i]=e.target.value};
-  $('q-next').textContent=st.a[i].length?(st.edit?'Готово':'Дальше'):'Пропустить';
+  const i=st.i,q=ask(i),op=!Q[i].o;
+  $('q-more').innerHTML=q?`<div class="ask"><label for="q-note"${op?' class="muted"':''}>${q}</label><textarea id="q-note" maxlength="${MAX}"${op?' class="open"':''} placeholder="${esc(q==='А в выходные?'?'Например: часов восемь':Q[i].h||'Можно коротко')}">${esc(st.n[i])}</textarea></div>`:'';
+  if(q)$('q-note').oninput=e=>{st.n[i]=e.target.value;label();save()};
+  label();save();
 }
 function marks(){[...$('q-opts').children].forEach((b,k)=>b.setAttribute('aria-pressed',st.a[st.i].includes(k)))}
 function renderQ(){
@@ -197,7 +199,7 @@ function renderQ(){
   $('q-bar').style.width=((i+1)/N*100)+'%';
   $('q-lead').textContent=q.p+(q.multi?' · можно выбрать несколько':'');
   $('q-text').textContent=q.t;
-  $('q-opts').innerHTML=q.o.map((o,k)=>`<button class="opt" data-k="${k}">${lab(o)}</button>`).join('');
+  $('q-opts').innerHTML=(q.o||[]).map((o,k)=>`<button class="opt" data-k="${k}">${lab(o)}</button>`).join('');
   marks();more();window.scrollTo(0,0);
 }
 let busy=false;
@@ -216,10 +218,8 @@ $('q-back').onclick=()=>{if(busy)return;if(st.edit){st.edit=false;finish()}else 
 
 function message(){
   const L=['📝 Анкета перед первой встречей'+(st.name?' — '+st.name:''),'📅 '+today()];
-  const r=Q.map((q,i)=>i).filter(isRisk);
-  if(r.length)L.push('','🚩 Посмотрите сразу: '+r.map(i=>'п. '+(i+1)).join(', '));
   L.push('');
-  Q.forEach((q,i)=>L.push((isRisk(i)?'🚩 ':'')+(i+1)+'. '+q.k+': '+answer(i)));
+  Q.forEach((q,i)=>L.push((i+1)+'. '+q.k+': '+answer(i)));
   return L.join('\n');
 }
 // t.me не открывает адреса длиннее 4096 знаков (проверено 28 декабря 2026 года), поэтому длинные ответы делим на части
@@ -231,16 +231,16 @@ function parts(msg){
   out.push(cur);return out;
 }
 function finish(){
-  const msg=message(),r15=isRisk(LAST),ps=parts(msg);
+  const msg=message(),ps=parts(msg),many=ps.length>2;
   $('s-res').innerHTML=`<div class="verdict"><span class="tag">${st.name?esc(st.name)+', остался':'остался'} один шаг</span><h2 style="margin-top:10px">Отправьте мне ответы</h2>
-   <p>Нажмите кнопку: откроется Telegram с готовым сообщением. Останется его отправить. ${ps.length>1?'Ответы получились подробными, поэтому сообщений '+ps.length+': отправьте их по очереди. ':''}Пока вы этого не сделали, я ответов не вижу.</p>
-   <div class="row">${ps.map((t,n)=>`<a class="btn tg-go" style="background:var(--on);color:#2F6690" href="${link(t)}" target="_blank" rel="noopener">${ps.length>1?'Отправить часть '+(n+1):'Отправить в Telegram'}</a>`).join('')}</div></div>
-   ${r15?URGENT:''}
+   <p>${many?'Ответы получились подробными, спасибо! Нажмите кнопку: ответы скопируются и откроется чат со мной. Нажмите там на поле сообщения, выберите «Вставить» и отправьте.':'Нажмите кнопку: откроется Telegram с готовым сообщением. Останется его отправить.'+(ps.length>1?' Сообщений два: отправьте их по очереди.':'')} Пока вы этого не сделали, я ответов не вижу.</p>
+   <div class="row">${many?`<a class="btn tg-copy" style="background:var(--on);color:#2F6690" href="https://t.me/${TG}" target="_blank" rel="noopener">Скопировать и открыть Telegram</a>`:ps.map((t,n)=>`<a class="btn tg-go" style="background:var(--on);color:#2F6690" href="${link(t)}" target="_blank" rel="noopener">${ps.length>1?'Отправить часть '+(n+1):'Отправить в Telegram'}</a>`).join('')}</div></div>
    <div class="card"><h2>ваши ответы</h2><p class="muted">Чтобы исправить, нажмите на ответ.</p>
    ${Q.map((q,i)=>`<button class="ans" data-i="${i}"><small>${i+1}. ${q.t}</small>${esc(answer(i))}</button>`).join('')}
    <div class="row"><button class="alt" id="copy">Скопировать ответы</button></div><p class="muted" id="copy-ok" role="status" style="margin-top:10px">Если Telegram не открылся, скопируйте ответы и вставьте их в чат со мной.</p></div>
-   <p class="note">Анкета помогает подготовиться к встрече и ничего не диагностирует. Ответы хранятся только на этой странице, пока вы их не отправите.</p>`;
+   <p class="note">Анкета помогает подготовиться к встрече и ничего не диагностирует. Ответы хранятся только в этой вкладке, пока вы их не отправите. Если ребёнку угрожает опасность, не ждите встречи: звоните 112.</p>`;
   $('copy').onclick=()=>copy(msg);
+  const tc=document.querySelector('.tg-copy');if(tc)tc.onclick=()=>{fallback(msg,()=>{$('copy-ok').textContent='Скопировано. Теперь вставьте ответы в чат со мной.'});try{navigator.clipboard.writeText(msg).catch(()=>{})}catch(e){}};
   for(const b of document.querySelectorAll('.ans'))b.onclick=()=>{st.i=+b.dataset.i;st.edit=true;renderQ();show('s-q')};
   show('s-res');
 }
@@ -249,7 +249,9 @@ function fallback(text,done){const ta=document.createElement('textarea');ta.valu
 $('ok').onchange=()=>{if($('ok').checked)$('ok-err').textContent=''};
 $('go').onclick=()=>{
   if(!$('ok').checked){$('ok-err').textContent='Поставьте, пожалуйста, галочку. Без вашего согласия я не могу получить ответы.';$('ok').focus();return}
-  st.name=$('nm').value.trim().slice(0,40);st.i=0;renderQ();show('s-q')};
+  st.name=$('nm').value.trim().slice(0,40);renderQ();show('s-q')};
+// случайно обновили страницу — ответы не пропадут, пока открыта вкладка
+try{const o=JSON.parse(sessionStorage.getItem('anketa')||'null');if(o&&o.a.length===N&&o.n.length===N&&(o.i>0||o.n.some(Boolean)||o.a.some(x=>x.length))){st={...o,edit:false};$('nm').value=st.name;$('go').textContent='Продолжить'}}catch(e){}
 }
 </script>
 </body>
