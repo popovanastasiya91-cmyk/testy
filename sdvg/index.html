@@ -236,10 +236,21 @@ function cardPNG(s,r){
   return cv.toDataURL('image/png');
 }
 
+// t.me не открывает адреса длиннее 4096 знаков (проверено 28 декабря 2026 года), поэтому длинные ответы делим на части
+const link=t=>'https://t.me/'+TG+'?text='+encodeURIComponent(t);
+function parts(msg){
+  if(link(msg).length<=4000)return [msg];
+  const ls=msg.split('\n'),out=[];let cur='';
+  for(const l of ls){const t=cur?cur+'\n'+l:l;if(cur&&link(t).length>3900){out.push(cur);cur='Продолжение · '+ls[0]+'\n'+l}else cur=t}
+  out.push(cur);return out;
+}
+const sendBtns=ps=>ps.map((t,n)=>`<a class="btn tg" href="${link(t)}" target="_blank" rel="noopener">${ps.length>1?'Отправить часть '+(n+1):'Отправить в Telegram'}</a>`).join('');
+const sendHint=ps=>ps.length>1?` Ответы не помещаются в одно сообщение, поэтому их ${ps.length}: отправьте, пожалуйста, все по очереди.`:'';
+
 function finish(){
-  const r=score(st.a),msg=message(st,r),t=encodeURIComponent(msg);
-  $('s-res').innerHTML=resultHTML(st,r,false)+`<div class="card"><h2>отправьте ответы психологу</h2><p>Нажмите кнопку — откроется чат с готовым сообщением, останется нажать «Отправить».</p>
-   <div class="row"><a class="btn tg" href="https://t.me/${TG}?text=${t}" target="_blank" rel="noopener">Отправить в Telegram</a></div>
+  const r=score(st.a),msg=message(st,r),ps=parts(msg);
+  $('s-res').innerHTML=resultHTML(st,r,false)+`<div class="card"><h2>отправьте ответы психологу</h2><p>Нажмите кнопку — откроется чат с готовым сообщением, останется нажать «Отправить».${sendHint(ps)}</p>
+   <div class="row">${sendBtns(ps)}</div>
    <div class="row"><button class="alt" id="copy-msg">Скопировать ответы</button></div><p class="muted" id="copy-msg-ok">Если чат не открылся — скопируйте ответы и пришлите психологу в Telegram: @${TG}.</p></div>`;
   show('s-res');
   $('copy-msg').onclick=()=>copy(msg,'copy-msg-ok','Ответы скопированы — вставьте их в чат с психологом.');
