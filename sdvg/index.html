@@ -6,14 +6,16 @@
 <title>Шкала СДВГ у взрослых</title>
 <meta name="claude:search" content="Онлайн-опросник из 18 вопросов для самооценки симптомов СДВГ у взрослых (ASRS v1.1). Человек отвечает по одному вопросу на экран, видит итог скрининга и число признаков по вниманию и гиперактивности, отправляет ответы психологу в Telegram. Молочный фон, фирменный голубой, тонкий шрифт с засечками.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-#mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d);--on:#FCFAF7;
+#mot{--bg:#FCFAF7;--card:#FCFAF7;--ink:#505050;--dark:#333333;--soft:#7a7a7a;--blue:#478AB7;--deep:#2F6690;--bluebg:#E6EFF6;--on:#FCFAF7;
   box-sizing:border-box;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+@supports (color:light-dark(red,red)){#mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d)}}
+
 #mot *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
+html,body{margin:0;background:#FCFAF7;background:light-dark(#FCFAF7,#141c23)}
 #mot .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
 #mot .top{border-bottom:1px solid var(--ink);text-align:center;padding:14px 0;font-weight:400;font-size:15px;margin:0 -16px 22px}
 #mot h1,#mot h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
@@ -58,7 +60,7 @@ html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
 #mot .sc .top b{font-weight:400;color:var(--dark)}
 #mot .sc .top span{color:var(--blue);font-weight:400;white-space:nowrap}
 #mot .sc .track{height:6px;background:var(--bluebg);border-radius:99px;overflow:hidden;margin-top:8px}
-#mot .sc .track i{display:block;height:100%;border-radius:99px;background:light-dark(#A9C8DE,#5d86a6)}
+#mot .sc .track i{display:block;height:100%;border-radius:99px;background:#A9C8DE;background:light-dark(#A9C8DE,#5d86a6)}
 #mot .sc.mid .track i{background:var(--blue)}
 #mot .sc.hi .track i{background:var(--deep)}
 #mot .sc small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
