@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Анкета для родителей перед первой встречей</title>
+<meta name="description" content="15 коротких вопросов о подростке и семье. Займёт около 5 минут.">
+<meta property="og:title" content="Анкета для родителей перед первой встречей">
+<meta property="og:description" content="15 коротких вопросов о подростке и семье. Займёт около 5 минут.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+#mot{--bg:light-dark(#FCFAF7,#141c23);--card:light-dark(#FCFAF7,#1b252e);--ink:light-dark(#505050,#dfe3e6);--dark:light-dark(#333333,#f3f4f5);--soft:light-dark(#7a7a7a,#a9b3bb);--blue:light-dark(#478AB7,#7DB3DA);--deep:light-dark(#2F6690,#A9D0EC);--bluebg:light-dark(#E6EFF6,#20303d);--on:#FCFAF7;
+  box-sizing:border-box;background:var(--bg);color:var(--ink);font:300 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+#mot *{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:light-dark(#FCFAF7,#141c23)}
+#mot .wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
+#mot .top{border-bottom:1px solid var(--ink);text-align:center;padding:14px 0;font-weight:400;font-size:15px;margin:0 -16px 22px}
+#mot h1,#mot h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+#mot h1{font-size:clamp(40px,9vw,64px);line-height:.95;margin:6px 0 18px}
+#mot h2{font-size:clamp(32px,7vw,44px);line-height:1;margin:0 0 14px;color:var(--blue)}
+#mot p{margin:0 0 12px}
+#mot b,#mot strong{font-weight:500}
+#mot .muted{color:var(--soft);font-size:15px}
+#mot .card{background:var(--card);border:1px solid var(--blue);border-radius:40px;padding:30px 24px;margin:16px 0}
+#mot .hero{background:var(--blue);color:var(--on);border-radius:48px;padding:34px 26px 30px}
+#mot .hero h1{color:var(--on)}
+#mot .hero .tag{background:transparent;color:var(--on);padding:0;font-size:16px}
+#mot .tag{display:inline-block;font-weight:400;font-size:15px;color:var(--blue)}
+#mot .facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#mot .facts span{border:1px solid var(--on);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:400}
+#mot button,#mot .btn{font:inherit;font-weight:400;border:0;border-radius:99px;padding:14px 26px;min-height:50px;cursor:pointer;background:var(--blue);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#mot .btn.alt,#mot button.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+#mot .btn.tg{background:var(--blue)}
+#mot button:focus-visible,#mot .btn:focus-visible,#mot input:focus-visible,#mot textarea:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+#mot .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#mot label.f,#mot p.f{display:block;font-weight:400;color:var(--dark);margin:16px 0 6px}
+#mot input[type=text],#mot textarea{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--blue);background:transparent;color:var(--dark);border-radius:0;padding:10px 2px}
+#mot textarea{min-height:90px;resize:vertical;border:1px solid var(--blue);border-radius:20px;padding:12px 14px}
+#mot .opts{display:grid;margin-top:8px}
+#mot .opt{width:100%;justify-content:flex-start;text-align:left;background:transparent;color:var(--dark);border:0;border-bottom:1px solid var(--blue);border-radius:0;padding:14px 8px;font-size:18px;font-weight:300}
+#mot .opt b{color:var(--blue);font-weight:300;min-width:2.2em;flex:none}
+#mot .opt:hover{background:var(--bluebg)}
+#mot .opt[aria-pressed=true]{background:var(--blue);color:var(--on);border-radius:14px}
+#mot .opt[aria-pressed=true] b{color:var(--on)}
+#mot .bar{height:2px;background:var(--bluebg);margin:6px 0 16px}
+#mot .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#mot .q{font-size:clamp(20px,4.4vw,24px);font-weight:400;color:var(--dark);line-height:1.3;margin:8px 0 6px}
+#mot .lead{color:var(--blue);font-size:15px;font-weight:400;margin-bottom:6px}
+#mot .verdict{border-radius:48px;padding:32px 26px;margin:16px 0;background:var(--blue);color:var(--on)}
+#mot .verdict h2{color:var(--on)}
+#mot .verdict .tag{color:var(--on)}
+#mot .verdict.v0{background:var(--bluebg);color:var(--dark)}
+#mot .verdict.v0 h2,#mot .verdict.v0 .tag{color:var(--blue)}
+#mot .scale{display:grid;gap:0;margin-top:8px}
+#mot .sc{border-bottom:1px solid var(--blue);padding:12px 0}
+#mot .sc .top{display:flex;justify-content:space-between;gap:10px;font-size:17px;border:0;padding:0;margin:0;text-align:left}
+#mot .sc .top b{font-weight:400;color:var(--dark)}
+#mot .sc .top span{color:var(--blue);font-weight:400;white-space:nowrap}
+#mot .sc .track{height:6px;background:var(--bluebg);border-radius:99px;overflow:hidden;margin-top:8px}
+#mot .sc .track i{display:block;height:100%;border-radius:99px;background:light-dark(#A9C8DE,#5d86a6)}
+#mot .sc.mid .track i{background:var(--blue)}
+#mot .sc.hi .track i{background:var(--deep)}
+#mot .sc small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+#mot .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#mot .big div{background:var(--bluebg);border-radius:28px;padding:16px 18px}
+#mot .big strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:46px;line-height:1;color:var(--blue);margin-top:4px}
+#mot .note{font-size:14px;color:var(--soft);border-top:1px solid var(--blue);padding-top:14px;margin-top:18px}
+#mot table{width:100%;border-collapse:collapse;font-size:15px}
+#mot th{color:var(--blue);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--blue)}
+#mot td{border-bottom:1px solid var(--bluebg);padding:9px 10px;vertical-align:top}
+#mot td.n{text-align:center;font-weight:400;width:44px;color:var(--blue);font-size:18px}
+#mot tr.hi td.n{color:var(--on);background:var(--deep);border-radius:10px}
+#mot .agree{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;font-size:15px;cursor:pointer}
+#mot .agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+#mot .err{color:light-dark(#A33A2B,#F0A79B);font-size:15px;margin:8px 0 0;min-height:0}
+#mot .way{border-bottom:1px solid var(--blue);padding-bottom:8px;margin-bottom:18px}
+#mot .try{background:var(--bluebg);border-radius:24px;padding:16px 18px}
+#mot>.wrap>.top{color:var(--blue);border-bottom-color:var(--blue);white-space:nowrap;font:500 min(21px,4.9vw)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;padding:14px 8px 15px}
+#mot .quiet{color:var(--blue);text-underline-offset:3px}
+@media (max-width:700px){
+#mot{min-height:100dvh}
+#mot .wrap:has(#s-q:not(.hidden)){min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#mot .wrap:has(#s-q:not(.hidden))>.top{margin-bottom:12px;padding:11px 8px 12px}
+#mot #s-q:not(.hidden){flex:1;display:flex}
+#mot #s-q .card{flex:1;display:flex;flex-direction:column;margin:0;padding:22px 22px 18px;border-radius:36px}
+#mot #s-q .row{margin-top:14px}
+#mot #s-q .row button{min-height:42px;padding:8px 22px}
+#mot #s-q .bar{margin-bottom:12px}
+#mot #s-q .q{flex:1;display:flex;align-items:center;font-size:clamp(20px,min(6vw,3.7dvh),29px);line-height:1.25;padding:8px 0 10px;margin:0}
+#mot #s-q .opts{grid-auto-rows:minmax(clamp(46px,8.6dvh,88px),auto);margin:0}
+#mot #s-q .opt{font-size:clamp(17px,2.9dvh,20px);min-height:0;padding:8px}
+}
+#mot .hidden{display:none}
+#mot .ok{color:var(--blue);font-weight:400}
+@media (prefers-reduced-motion:reduce){#mot .bar i{transition:none}}
+
+#mot .ask{margin-top:14px}
+#mot .ask label{display:block;font-weight:400;color:var(--dark);margin:0 0 6px;font-size:16px}
+#mot .ask textarea{min-height:76px}
+#mot .warn{background:var(--bluebg);border-radius:24px;padding:14px 18px;margin-top:14px;color:var(--dark);font-size:16px}
+#mot .warn a{color:var(--deep);font-weight:500}
+#mot .ans{border-bottom:1px solid var(--blue);padding:11px 0;display:block;width:100%;text-align:left;background:transparent;color:var(--dark);border-radius:0;font-weight:300}
+#mot .ans small{display:block;color:var(--soft);font-size:14px}
+#mot .ans:hover{background:var(--bluebg)}
+#mot #s-q .row{justify-content:space-between}
+</style>
+</head>
+<body>
+<div id="mot"><div class="wrap">
+<div class="top">психолог-консультант · Анастасия Попова</div>
+
+<section id="s-start">
+  <div class="hero">
+    <span class="tag">анкета для родителей подростка</span>
+    <h1>Перед первой встречей</h1>
+    <p>Здравствуйте! Ответьте, пожалуйста, на несколько вопросов, и на встрече мы сразу перейдём к главному.</p>
+    <div class="facts"><span>15 вопросов</span><span>около 5 минут</span></div>
+  </div>
+  <div class="card">
+    <p>Отвечайте по своим наблюдениям, ребёнка специально расспрашивать не нужно. Любой вопрос можно пропустить.</p>
+    <label class="f" for="nm">Как к вам обращаться</label>
+    <input type="text" id="nm" maxlength="40" autocomplete="given-name" placeholder="Имя">
+    <label class="agree"><input type="checkbox" id="ok"><span>Даю согласие: мои ответы получит в Telegram психолог Анастасия Попова</span></label>
+    <p class="err" id="ok-err" role="alert"></p>
+    <div class="row"><button id="go">Начать</button></div>
+  </div>
+</section>
+
+<section id="s-q" class="hidden">
+  <div class="card">
+    <div class="muted" id="q-count"></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="lead" id="q-lead"></div>
+    <div class="q" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div id="q-more" aria-live="polite"></div>
+    <div class="row"><button class="alt" id="q-back">Назад</button><button id="q-next">Дальше</button></div>
+  </div>
+</section>
+
+<section id="s-res" class="hidden"></section>
+</div></div>
+<script>
+{
+const TG='chum_moood';
+const F='Семья',Z='Здоровье',I='Интересы и общение',S='Школа',B='Безопасность. Это я спрашиваю у всех родителей подростков';
+const NO='Нет',DK='Не знаю';
+// t — вопрос, k — коротко для сообщения, o — варианты; вариант ['текст','подпись окошка'] открывает окошко для пояснения
+const Q=[
+ {p:F,t:'Кто живёт дома вместе с ребёнком?',k:'Дома живут',multi:1,o:['Мама','Папа','Отчим или мачеха','Братья, сёстры','Бабушка, дедушка',['Кто-то ещё','Кто?']]},
+ {p:F,t:'Были ли в семье за последние два года большие перемены: переезд, развод, болезнь, потеря, смена школы?',k:'Перемены',o:[NO,['Да','Что изменилось и когда?']]},
+ {p:F,t:'Согласны ли взрослые дома между собой, что ребёнку можно, а что нельзя?',k:'Согласие в правилах',o:['Да',['Не всегда','О чём спорите чаще всего?'],['Нет','О чём спорите чаще всего?'],'Решаю в одиночку']},
+ {p:Z,t:'Обращались ли вы раньше с ребёнком к психологу, неврологу или психиатру?',k:'Специалисты',o:[NO,['Да','К кому, когда и что сказали?']]},
+ {p:Z,t:'Есть ли у ребёнка хронические болезни, были ли травмы головы, принимает ли он постоянно лекарства?',k:'Болезни, лекарства',o:[NO,['Да','Что именно?'],DK]},
+ {p:Z,t:'Ложится ли ребёнок в будни обычно после полуночи?',k:'Ложится после 00:00',o:[NO,'Иногда','Да, почти всегда',DK]},
+ {p:I,t:'Сколько часов в будний день ребёнок проводит в играх и соцсетях?',k:'Игры, соцсети',o:['До 2 часов',['2–4 часа','А в выходные?'],['4–6 часов','А в выходные?'],['Больше 6 часов','А в выходные?'],DK]},
+ {p:I,t:'Встречается ли ребёнок с друзьями вживую?',k:'Друзья вживую',o:['Да, часто','Редко',NO,DK]},
+ {p:I,t:'Бросил ли ребёнок за последний год то, что раньше любил?',k:'Бросил любимое',o:[NO,['Да','Что именно?'],DK]},
+ {p:S,t:'Есть ли у ребёнка двойки?',k:'Двойки',o:[NO,['По одному-двум предметам','По каким и с какого времени?'],['По трём и больше','По каким и с какого времени?'],DK]},
+ {p:S,t:'Пропускает ли ребёнок уроки без уважительной причины?',k:'Прогулы',o:[NO,'Иногда','Часто',DK]},
+ {p:S,t:'Были ли у ребёнка в школе серьёзные конфликты или травля?',k:'Травля, конфликты',o:[NO,['Да','Что произошло и когда?'],DK]},
+ {p:B,t:'Доходит ли дома до толчков, ударов или порчи вещей, с чьей-либо стороны?',k:'Удары, порча вещей',risk:['Да'],o:[NO,['Да','Что происходит и с чьей стороны?']]},
+ {p:B,t:'Замечали ли вы, что ребёнок курит, парит, употребляет алкоголь или что-то ещё?',k:'Курение, алкоголь',o:[NO,['Да','Что именно?'],['Есть подозрения','Что вас насторожило?']]},
+ {p:B,t:'Говорил ли ребёнок, что не хочет жить, или причинял себе вред?',k:'Не хочет жить, вред себе',risk:['Да, в последний месяц','Да, раньше'],o:[NO,['Да, в последний месяц','Что было и когда?'],['Да, раньше','Что было и когда?'],DK]}
+];
+const N=Q.length,LAST=N-1,MAX=120;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const today=()=>{const d=new Date();return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()+' года'};
+const lab=o=>Array.isArray(o)?o[0]:o;
+// a — выбранные варианты по вопросам, n — пояснения
+let st={name:'',a:Q.map(()=>[]),n:Q.map(()=>''),i:0,edit:false};
+const URGENT='<div class="warn">Если опасность есть прямо сейчас, не оставляйте ребёнка одного и звоните <a href="tel:112">112</a>. Не ждите ни встречи, ни моего ответа.</div>';
+
+function show(id){for(const s of document.querySelectorAll('#mot section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0)}
+const ask=i=>{for(const k of st.a[i]){const o=Q[i].o[k];if(Array.isArray(o))return o[1]}return ''};
+const isRisk=i=>!!Q[i].risk&&st.a[i].some(k=>Q[i].risk.includes(lab(Q[i].o[k])));
+const note=i=>ask(i)?st.n[i].trim().replace(/\s+/g,' '):'';
+function answer(i){const v=st.a[i].map(k=>lab(Q[i].o[k])).join(', ');return v?v+(note(i)?' — '+(ask(i)==='А в выходные?'?'в выходные: ':'')+note(i):''):'пропущено'}
+
+function more(){
+  const i=st.i,q=ask(i);
+  $('q-more').innerHTML=(q?`<div class="ask"><label for="q-note">${q} <span class="muted">(можно коротко)</span></label><textarea id="q-note" maxlength="${MAX}">${esc(st.n[i])}</textarea></div>`:'')+(isRisk(i)?URGENT:'');
+  if(q)$('q-note').oninput=e=>{st.n[i]=e.target.value};
+  $('q-next').textContent=st.a[i].length?(st.edit?'Готово':'Дальше'):'Пропустить';
+}
+function marks(){[...$('q-opts').children].forEach((b,k)=>b.setAttribute('aria-pressed',st.a[st.i].includes(k)))}
+function renderQ(){
+  const i=st.i,q=Q[i];
+  $('q-count').textContent='Вопрос '+(i+1)+' из '+N;
+  $('q-bar').style.width=((i+1)/N*100)+'%';
+  $('q-lead').textContent=q.p+(q.multi?' · можно выбрать несколько':'');
+  $('q-text').textContent=q.t;
+  $('q-opts').innerHTML=q.o.map((o,k)=>`<button class="opt" data-k="${k}">${lab(o)}</button>`).join('');
+  marks();more();window.scrollTo(0,0);
+}
+let busy=false;
+function next(){if(st.edit||st.i===LAST){st.edit=false;finish()}else{st.i++;renderQ()}}
+$('q-opts').onclick=e=>{
+  const b=e.target.closest('[data-k]');if(!b||busy)return;
+  const k=+b.dataset.k,i=st.i,a=st.a[i];
+  if(Q[i].multi)st.a[i]=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>x-y);
+  else st.a[i]=[k];
+  marks();more();
+  if(!Q[i].multi&&!ask(i)){busy=true;setTimeout(()=>{busy=false;next()},260)}
+  else if(ask(i))$('q-more').scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+$('q-next').onclick=()=>{if(!busy)next()};
+$('q-back').onclick=()=>{if(busy)return;if(st.edit){st.edit=false;finish()}else if(st.i>0){st.i--;renderQ()}else show('s-start')};
+
+function message(){
+  const L=['📝 Анкета перед первой встречей'+(st.name?' — '+st.name:''),'📅 '+today()];
+  const r=Q.map((q,i)=>i).filter(isRisk);
+  if(r.length)L.push('','🚩 Посмотрите сразу: '+r.map(i=>'п. '+(i+1)).join(', '));
+  L.push('');
+  Q.forEach((q,i)=>L.push((isRisk(i)?'🚩 ':'')+(i+1)+'. '+q.k+': '+answer(i)));
+  return L.join('\n');
+}
+// t.me не открывает адреса длиннее 4096 знаков (проверено 28 декабря 2026 года), поэтому длинные ответы делим на части
+const link=t=>'https://t.me/'+TG+'?text='+encodeURIComponent(t);
+function parts(msg){
+  if(link(msg).length<=4000)return [msg];
+  const out=[];let cur='';
+  for(const l of msg.split('\n')){const t=cur?cur+'\n'+l:l;if(cur&&link(t).length>3900){out.push(cur);cur='Продолжение анкеты'+(st.name?' — '+st.name:'')+'\n'+l}else cur=t}
+  out.push(cur);return out;
+}
+function finish(){
+  const msg=message(),r15=isRisk(LAST),ps=parts(msg);
+  $('s-res').innerHTML=`<div class="verdict"><span class="tag">${st.name?esc(st.name)+', остался':'остался'} один шаг</span><h2 style="margin-top:10px">Отправьте мне ответы</h2>
+   <p>Нажмите кнопку: откроется Telegram с готовым сообщением. Останется его отправить. ${ps.length>1?'Ответы получились подробными, поэтому сообщений '+ps.length+': отправьте их по очереди. ':''}Пока вы этого не сделали, я ответов не вижу.</p>
+   <div class="row">${ps.map((t,n)=>`<a class="btn tg-go" style="background:var(--on);color:#2F6690" href="${link(t)}" target="_blank" rel="noopener">${ps.length>1?'Отправить часть '+(n+1):'Отправить в Telegram'}</a>`).join('')}</div></div>
+   ${r15?URGENT:''}
+   <div class="card"><h2>ваши ответы</h2><p class="muted">Чтобы исправить, нажмите на ответ.</p>
+   ${Q.map((q,i)=>`<button class="ans" data-i="${i}"><small>${i+1}. ${q.t}</small>${esc(answer(i))}</button>`).join('')}
+   <div class="row"><button class="alt" id="copy">Скопировать ответы</button></div><p class="muted" id="copy-ok" role="status" style="margin-top:10px">Если Telegram не открылся, скопируйте ответы и вставьте их в чат со мной.</p></div>
+   <p class="note">Анкета помогает подготовиться к встрече и ничего не диагностирует. Ответы хранятся только на этой странице, пока вы их не отправите.</p>`;
+  $('copy').onclick=()=>copy(msg);
+  for(const b of document.querySelectorAll('.ans'))b.onclick=()=>{st.i=+b.dataset.i;st.edit=true;renderQ();show('s-q')};
+  show('s-res');
+}
+function copy(text){const done=()=>{$('copy-ok').textContent='Скопировано. Теперь вставьте ответы в чат со мной.'};try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}}
+function fallback(text,done){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{if(document.execCommand('copy'))done()}catch(e){}ta.remove()}
+$('ok').onchange=()=>{if($('ok').checked)$('ok-err').textContent=''};
+$('go').onclick=()=>{
+  if(!$('ok').checked){$('ok-err').textContent='Поставьте, пожалуйста, галочку. Без вашего согласия я не могу получить ответы.';$('ok').focus();return}
+  st.name=$('nm').value.trim().slice(0,40);st.i=0;renderQ();show('s-q')};
+}
+</script>
+</body>
+</html>
